@@ -122,6 +122,10 @@ select:focus-visible {
   margin-inline: auto;
 }
 
+section[id] {
+  scroll-margin-top: 64px;
+}
+
 /* ==========================================================================
    TOP PRECISION HEADER (BRAUN / LEICA HAIRLINE BAR)
    ========================================================================== */
@@ -1557,6 +1561,308 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 /* ==========================================================================
+   ACT V-B · TÜRKİYE SERVİS & GARANTİ DOSYASI (DARKROOM / STRUCTURAL)
+   ========================================================================== */
+.service-section {
+  background: #101012;
+  color: var(--dark-ink);
+  padding: 100px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.service-section .band-lead {
+  color: var(--dark-ink-2);
+}
+
+.service-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.service-switch {
+  display: inline-flex;
+  border: 1px solid var(--line-dark-strong);
+  background: var(--darkroom);
+}
+
+.service-switch button {
+  padding: 9px 15px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--dark-ink-2);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.service-switch button:last-child {
+  border-right: 0;
+}
+
+.service-switch button.is-active {
+  background: var(--dark-ink);
+  color: var(--darkroom);
+}
+
+.service-ledger {
+  border: 1px solid var(--line-dark-strong);
+  background: var(--darkroom);
+}
+
+.srv-row {
+  display: grid;
+  grid-template-columns: 230px 150px minmax(0, 1.15fr) minmax(0, 1.15fr);
+  border-bottom: 1px solid var(--line-dark);
+  transition: background 0.2s ease;
+}
+
+.srv-row:last-child {
+  border-bottom: 0;
+}
+
+.srv-row:hover {
+  background: rgba(242, 240, 234, 0.025);
+}
+
+.srv-cell {
+  padding: 22px 20px;
+  border-right: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.srv-cell:last-child {
+  border-right: 0;
+}
+
+.srv-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  color: var(--dark-ink);
+}
+
+.srv-models {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dark-ink-3);
+}
+
+.srv-type {
+  font-size: 0.8rem;
+  color: var(--dark-ink-2);
+  line-height: 1.45;
+}
+
+.srv-score-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.srv-score-num.good { color: var(--emerald-dark); }
+.srv-score-num.mid { color: #F0B44C; }
+.srv-score-num.warn { color: #FF7B66; }
+
+.srv-bar {
+  height: 5px;
+  background: rgba(242, 240, 234, 0.12);
+  margin-top: 2px;
+}
+
+.srv-bar-fill {
+  height: 100%;
+}
+
+.srv-bar-fill.good { background: var(--emerald-dark); }
+.srv-bar-fill.mid { background: #F0B44C; }
+.srv-bar-fill.warn { background: var(--red); }
+
+.srv-verdict-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.srv-sub-h {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dark-ink-3);
+}
+
+.srv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.srv-list li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--dark-ink-2);
+}
+
+.srv-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+}
+
+.srv-list.good li::before { background: var(--emerald-dark); }
+.srv-list.warn li::before { background: var(--red); }
+
+.srv-rule {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 0.8rem;
+  color: var(--dark-ink);
+  line-height: 1.48;
+}
+
+.srv-rule strong {
+  color: #FF8E7B;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-right: 5px;
+}
+
+/* Service Bottom Split: First 15-Min Interactive Checklist + 6502 Consumer Rights */
+.service-tools-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  border: 1px solid var(--line-dark-strong);
+  border-top: 0;
+  background: var(--darkroom-panel);
+}
+
+.checklist-pane {
+  padding: 28px 30px;
+  border-right: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checklist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.checklist-head h3,
+.rights-pane h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.28rem;
+  letter-spacing: -0.02em;
+}
+
+.chk-items {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-dark);
+}
+
+.chk-item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-dark);
+  cursor: pointer;
+  align-items: start;
+}
+
+.chk-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+.chk-item.is-done .chk-title {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.chk-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--dark-ink);
+}
+
+.chk-detail {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.82rem;
+  color: var(--dark-ink-2);
+  line-height: 1.5;
+}
+
+.rights-pane {
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rights-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-dark);
+}
+
+.rights-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.rights-k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #FF8E7B;
+  margin-bottom: 4px;
+}
+
+.rights-v {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--dark-ink-2);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
    ACT VI · ARCHITECTURAL ROOM FLOORPLAN CONFIGURATOR (DARKROOM)
    ========================================================================== */
 .floorplan-section {
@@ -1787,8 +2093,22 @@ input[type="range"]::-webkit-slider-thumb:hover {
   .band-header,
   .monograph-upper,
   .bench-two-col,
-  .config-layout {
+  .config-layout,
+  .service-tools-grid {
     grid-template-columns: 1fr;
+  }
+
+  .srv-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .srv-cell {
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .checklist-pane {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-dark);
   }
 
   .monograph-photo-col {
@@ -1860,8 +2180,13 @@ input[type="range"]::-webkit-slider-thumb:hover {
   .monograph-lower,
   .deep-review-grid,
   .truth-ledger,
-  .telemetry-ledger {
+  .telemetry-ledger,
+  .srv-row {
     grid-template-columns: 1fr;
+  }
+
+  .service-section {
+    padding: 64px 0;
   }
 
   .cinema-theatre {

@@ -876,3 +876,153 @@ window.MATRIX_ROWS = [
   { key: 'stand', label: 'Stand / Gimbal / Montaj', bool: 'hasGimbal', mono: false, critical: true },
   { key: 'weightKg', label: 'Ağırlık · Güç Tüketimi', format: (p) => `${p.weightKg} kg · ~${p.powerW}W`, numeric: 'weightKg', best: 'low', mono: true, critical: false }
 ];
+
+window.SERVICE_DATA = [
+  {
+    id: 'epson',
+    brand: 'Epson Türkiye',
+    models: 'Epson CO-FH02 · EpiqVision Serisi',
+    category: 'corporate',
+    warrantyType: 'Resmi Türkiye Şubesi & Distribütör',
+    authorizedService: 'Tecpro Bilgi Teknolojileri + Ankara / İzmir / Antalya onaylı bölge servisleri',
+    score: 9.0,
+    verdict: 'En Güçlü Kurumsal Ağ',
+    tone: 'good',
+    strengths: [
+      'Türkiye’de doğrudan kendi kurumsal şubesi (Epson Middle East FZCO Türkiye) ve yaygın bölgesel yetkili servis ağı var.',
+      'Projeksiyon optiği, 3LCD blok ve lamba bakımında yıllardır oturmuş kurumsal prosedür.'
+    ],
+    risks: [
+      'Anakart veya komple optik blok değişimlerinde yurtdışı parça beklemesi 20 iş günü sınırına yaklaşabiliyor.',
+      'CO-FH02 özelinde kullanıcı tarafından değiştirilemeyen lamba yapısı ve bazı stoklarda üretim sonu durumu var.'
+    ],
+    rule: 'Faturada resmi Epson Türkiye garantisini teyit et; arızada aracı mağaza yerine doğrudan Epson Destek / Tecpro üzerinden kayıt aç.'
+  },
+  {
+    id: 'benq',
+    brand: 'BenQ Türkiye',
+    models: 'BenQ TH575 · GV / TK Serisi',
+    category: 'corporate',
+    warrantyType: 'Resmi Distribütör (Art Sistem · Arena)',
+    authorizedService: 'Tecpro Bilgi Teknolojileri (İstanbul · Ankara · İzmir)',
+    score: 8.6,
+    verdict: 'Çok Güçlü · Oturmuş',
+    tone: 'good',
+    strengths: [
+      'Art Sistem ve Arena Bilgisayar gibi köklü bilişim distribütörleri + Tecpro yetkili servis güvencesi.',
+      'DLP çipi ve değiştirilebilir lamba ekosistemi sayesinde 3–5 yıl sonra bile parça/bakım bulma şansı yüksek.'
+    ],
+    risks: [
+      'Nadir DOA (kutudan arızalı) değişimlerinde yurtdışı merkez onayı nedeniyle bekleme uzayabiliyor.',
+      'Eski/özel serilerde orijinal yedek lamba tedarik süreleri dönemsel gecikebiliyor.'
+    ],
+    rule: 'MediaMarkt, Hepsiburada veya yetkili BenQ bayisinden resmi distribütör garantili al; garanti belgesinde Tecpro/Art Sistem/Arena ibaresine bak.'
+  },
+  {
+    id: 'viewsonic',
+    brand: 'ViewSonic Türkiye',
+    models: 'ViewSonic LX60HD · M Serisi',
+    category: 'corporate',
+    warrantyType: 'Resmi Distribütör Garantisi',
+    authorizedService: 'KVK Teknik Servis (Kartal/İstanbul) · +90 216 451 9890 · service_tr@viewsonic.com',
+    score: 8.0,
+    verdict: 'Güçlü · Kurumsal Muhatap',
+    tone: 'good',
+    strengths: [
+      'Türkiye’de doğrudan telefonla ulaşılabilen resmi destek hattı ve anlaşmalı kargo sevk kodu (Yurtiçi Kargo) ile KVK servis süreci.',
+      'Çinli ithalatçı markalara göre yazılı kurumsal servis raporu ve yasal süreç takibi çok daha net.'
+    ],
+    risks: [
+      'Şikayetvar’da KVK tarafında telefonla durum takibinde ulaşım güçlüğü ve yedek kumanda/özel parçada Çin tedarik gecikmeleri bildiriliyor.',
+      'Nadir sıfır üründe lens lekesi veya yüksek fan sesi şikayetleri var.'
+    ],
+    rule: 'Arıza durumunda doğrudan +90 216 451 9890 veya service_tr@viewsonic.com üzerinden kargo sevk kodu alarak KVK’ya gönder.'
+  },
+  {
+    id: 'xiaomi',
+    brand: 'Xiaomi Türkiye',
+    models: 'Xiaomi Smart Projector L1 Pro',
+    category: 'corporate',
+    warrantyType: 'Resmi TR (Evofone) veya İthalatçı (Dikkat!)',
+    authorizedService: 'Evofone (ana ekosistem/projeksiyon servisi) · Ouno · Genpa',
+    score: 7.2,
+    verdict: 'İyi — Ama Satıcı Şartlı',
+    tone: 'mid',
+    strengths: [
+      '“Xiaomi Türkiye Garantili” alındığında Evofone/Ouno gibi bilinen resmi servis ağına erişim sağlar.',
+      'Tam kapalı optik motor sayesinde toz kaynaklı servis ihtiyacı rakiplerinden daha düşüktür.'
+    ],
+    risks: [
+      'Piyasada “İthalatçı Garantili” paralel ürünler de satılıyor — Evofone bunlara bakmaz!',
+      'Şikayetvar’da projeksiyon fan/anakart parçalarında yurtdışı bekleme nedeniyle 20 iş günü sınırının zorlandığı ve kargo hasarı yaşandığı kayıtlar var.'
+    ],
+    rule: 'İlanda mutlaka “Xiaomi Türkiye Garantili (Evofone/Resmi)” yazdığını kontrol et; 1.000 TL ucuz diye paralel ithalatçı alma.'
+  },
+  {
+    id: 'xgimi',
+    brand: 'XGIMI Türkiye',
+    models: 'XGIMI MoGo 3 Pro · Elfin Flip',
+    category: 'importer',
+    warrantyType: 'Distribütör (Karacasulu vb.) / Mağaza Garantisi',
+    authorizedService: 'Distribütör / Yetkili Zincir (Vatan · MediaMarkt) üzerinden yönlendirme',
+    score: 6.8,
+    verdict: 'Sağlam Donanım · Sınırlı Ağ',
+    tone: 'mid',
+    strengths: [
+      'DLP donanım arıza oranı 1-LCD rakiplerine göre çok düşük; toz ve LCD yanığı kaynaklı servis ihtiyacı neredeyse yok.',
+      'Vatan Bilgisayar veya MediaMarkt üzerinden alındığında kurumsal mağaza muhatabı mevcut.'
+    ],
+    risks: [
+      'Epson/BenQ gibi Türkiye’nin büyük illerine yayılmış kendi yaygın yetkili servis ağı bulunmuyor.',
+      'Parça onarımında süreç satıcı/ithalatçı üzerinden işlediği için değişim/iade beklemesi yaşanabiliyor.'
+    ],
+    rule: 'Küçük pazaryeri ithalatçıları yerine Vatan, MediaMarkt veya resmi distribütör (Karacasulu) faturalı satıcıyı tercih et.'
+  },
+  {
+    id: 'philips',
+    brand: 'Philips Projeksiyon (Screeneo)',
+    models: 'Philips NeoPix 150 · NeoPix Serisi',
+    category: 'importer',
+    warrantyType: 'Marka Lisanslı Üretim (Screeneo Innovation SA)',
+    authorizedService: 'Klasik Philips TR servisi BAKMAZ — faturadaki dağıtıcı / zincir mağaza',
+    score: 5.6,
+    verdict: 'Dikkat · Muhatap Karmaşası',
+    tone: 'warn',
+    strengths: [
+      'MediaMarkt, Teknosa, Hepsiburada gibi büyük zincirlerden alındığında 2 yıl yasal garanti süreci mağaza üzerinden yürütülebilir.'
+    ],
+    risks: [
+      'KRİTİK TUZAK: Philips projeksiyonları Philips TV/küçük ev aletleri değil, İsviçreli Screeneo Innovation SA lisansıyla üretilir. Klasik Philips yetkili servisleri bu cihazlara bakmıyor.',
+      'Şikayetvar’da en yaygın şikayet yetkili muhatap bulamamak ve yazılım/mercek kusurlarında kalıcı servis desteği alamamak.'
+    ],
+    rule: 'Asla “nasıl olsa her köşede Philips servisi var” düşüncesiyle alma — sadece büyük zincir mağaza faturasıyla düşün.'
+  },
+  {
+    id: 'wanbo',
+    brand: 'Wanbo Türkiye',
+    models: 'Vali 1 Pro · X5S · X5 Pro · Mozart 1 Pro',
+    category: 'importer',
+    warrantyType: 'İthalatçı Garantili (Başlıca: 10Noo Dış Ticaret)',
+    authorizedService: 'İstanbul merkezli ithalatçı servisi (WhatsApp destek hattı ağırlıklı)',
+    score: 5.1,
+    verdict: 'Yüksek Risk · Satıcı Kritik',
+    tone: 'warn',
+    strengths: [
+      'Fiyat/performans donanımı çok yüksek; bazı kullanıcılar 10Noo WhatsApp hattının hızlı yanıt verip polarize/ekran onarımını 20 iş gününden kısa sürede çözdüğünü yazmış.'
+    ],
+    risks: [
+      'Şikayetvar’da en yoğun şikayet grubu: “tozlu ortamda kullanılmış”, “yüksek akım”, “yanlış kapatma” veya “kutu açılmış” gerekçeleriyle garanti dışı ücret talebi ve iade reddi.',
+      'Toz lekesi, sararma veya ölü pikselde “sorun görülmedi” raporuyla cihazın geri gönderildiğine dair çok sayıda kayıt var.'
+    ],
+    rule: 'Wanbo alacaksan mutlaka Hepsiburada’nın kendi satıcısı veya çok yüksek puanlı kurumsal mağazadan al; kutu açılışını videoya çek ve yasal haklarını (6502 / THH) bil.'
+  }
+];
+
+window.INSPECTION_CHECKLIST = [
+  { id: 'chk-video', title: 'Kutu açılışını kesintisiz videoya al', detail: 'Kargo ezilmesi, mercek kırığı veya eksik aksesuar varsa itirazın tek kesin kanıtı budur.' },
+  { id: 'chk-invoice', title: 'Faturadaki garanti muhatabını kontrol et', detail: 'Resmi distribütör (Tecpro / KVK / Evofone) mu yoksa ithalatçı (10Noo vb.) mı yazdığını ilk gün doğrula.' },
+  { id: 'chk-black', title: 'Zifiri karanlıkta tam siyah ekran aç', detail: 'Kenardan aşırı ışık sızması, beyaz toz halkası veya parlayan ölü piksel var mı kontrol et.' },
+  { id: 'chk-white', title: 'Tam beyaz + Kırmızı/Yeşil/Mavi test ekranı aç', detail: 'YouTube’dan “Dead Pixel & Uniformity Test” aç: sarı leke, mercek kiri veya köşe renk kayması hemen görünür.' },
+  { id: 'chk-thermal', title: 'Cihazı kesintisiz 35–40 dakika çalıştır', detail: 'Isınınca fan sesi tizleşiyor mu, odak kayması (thermal focus drift) veya kendiliğinden kapanma oluyor mu test et.' },
+  { id: 'chk-ports', title: 'HDMI, USB, Bluetooth ses ve kumandayı dene', detail: 'Hem dahili hoparlör hem HDMI/Bluetooth ses senkronunu kontrol et; kusur varsa 14 gün cayma süresini kaçırma.' }
+];

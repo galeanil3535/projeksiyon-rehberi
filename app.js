@@ -21,6 +21,7 @@
     matA: 'all',
     matB: 'wanbo-x5s',
     matCritical: false,
+    srvCat: 'all',
     cfg: {
       dist: 2.8,
       room: 'dark',
@@ -28,7 +29,8 @@
       ceiling: 'yes',
       os: 'full',
       gaming: 'no',
-      priority: 'balanced'
+      priority: 'balanced',
+      service: 'strict'
     }
   };
 
@@ -989,6 +991,100 @@
   }
 
   // =========================================================================
+  // 5B. TÜRKİYE SERVİS & GARANTİ DOSYASI + İLK 15 DK MUAYENE CHECKLIST
+  // =========================================================================
+  const SERVICE_DATA = window.SERVICE_DATA || [];
+  const INSPECTION_CHECKLIST = window.INSPECTION_CHECKLIST || [];
+  const serviceLedger = document.getElementById('serviceLedger');
+  const inspectionEl = document.getElementById('inspectionChecklist');
+  const chkProgress = document.getElementById('chkProgress');
+
+  function getBrandServiceScore(brand) {
+    const b = brand.toLowerCase();
+    const found = SERVICE_DATA.find((s) => s.id === b || s.brand.toLowerCase().includes(b));
+    return found ? found.score : 6.0;
+  }
+
+  function renderServiceLedger() {
+    if (!serviceLedger) return;
+    const rows = state.srvCat === 'all'
+      ? SERVICE_DATA
+      : SERVICE_DATA.filter((s) => s.category === state.srvCat);
+
+    serviceLedger.innerHTML = rows.map((s) => `
+      <article class="srv-row">
+        <div class="srv-cell">
+          <span class="srv-brand">${s.brand}</span>
+          <span class="srv-models">${s.models}</span>
+          <span class="srv-type">${s.warrantyType}</span>
+        </div>
+        <div class="srv-cell">
+          <span class="srv-sub-h">Servis Skoru</span>
+          <span class="srv-score-num ${s.tone}">${s.score.toFixed(1)}<span style="font-size:0.8rem; opacity:0.55;">/10</span></span>
+          <div class="srv-bar"><div class="srv-bar-fill ${s.tone}" style="width:${s.score * 10}%;"></div></div>
+          <span class="srv-verdict-tag ${s.tone === 'good' ? 'win' : s.tone === 'warn' ? 'risk' : ''}" style="color:${s.tone === 'good' ? '#38C684' : s.tone === 'mid' ? '#F0B44C' : '#FF8E7B'};">${s.verdict}</span>
+        </div>
+        <div class="srv-cell">
+          <span class="srv-sub-h">Yetkili Servis &amp; Güçlü Yanlar</span>
+          <div style="font-size:0.84rem; color:#F2F0EA; font-weight:600; line-height:1.45;">${s.authorizedService}</div>
+          <ul class="srv-list good">
+            ${s.strengths.map((st) => `<li>${st}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="srv-cell">
+          <span class="srv-sub-h">Şikayetvar Riskleri &amp; Satın Alma Kuralı</span>
+          <ul class="srv-list warn">
+            ${s.risks.map((rk) => `<li>${rk}</li>`).join('')}
+          </ul>
+          <div class="srv-rule"><strong>KURAL:</strong> ${s.rule}</div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  document.querySelectorAll('#serviceFilter button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.srvCat = btn.dataset.srvCat;
+      document.querySelectorAll('#serviceFilter button').forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderServiceLedger();
+    });
+  });
+
+  function initChecklist() {
+    if (!inspectionEl) return;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem('optik_tezgah_checklist') || '{}');
+    } catch (_) { saved = {}; }
+
+    function updateProgress() {
+      const done = INSPECTION_CHECKLIST.filter((i) => saved[i.id]).length;
+      chkProgress.textContent = `${done} / ${INSPECTION_CHECKLIST.length} tamamlandı`;
+      chkProgress.style.color = done === INSPECTION_CHECKLIST.length ? '#38C684' : '#FF8E7B';
+    }
+
+    inspectionEl.innerHTML = INSPECTION_CHECKLIST.map((item) => `
+      <label class="chk-item ${saved[item.id] ? 'is-done' : ''}" for="${item.id}">
+        <input type="checkbox" id="${item.id}" ${saved[item.id] ? 'checked' : ''} />
+        <div>
+          <span class="chk-title">${item.title}</span>
+          <span class="chk-detail">${item.detail}</span>
+        </div>
+      </label>
+    `).join('');
+
+    inspectionEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        saved[cb.id] = cb.checked;
+        cb.closest('.chk-item').classList.toggle('is-done', cb.checked);
+        try { localStorage.setItem('optik_tezgah_checklist', JSON.stringify(saved)); } catch (_) {}
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+
+  // =========================================================================
   // 6. ARCHITECTURAL ROOM FLOORPLAN CONFIGURATOR
   // =========================================================================
   const roomDistSlider = document.getElementById('roomDistSlider');
@@ -1074,6 +1170,25 @@
     } else {
       if (m.id === 'vali-1-pro' || m.id === 'wanbo-mozart-1-pro') { score += 12; }
       if (m.id === 'wanbo-x5s' || m.id === 'wanbo-x5-pro') score += 8;
+    }
+
+    // 7. Türkiye Servis & Garanti Desteği Önceliği
+    const srvScore = getBrandServiceScore(m.brand);
+    if (c.service === 'strict') {
+      if (srvScore >= 8.0) {
+        score += 24;
+        reasons.push(`Türkiye’de kurumsal yetkili servis ağı güçlü (${srvScore.toFixed(1)}/10)`);
+      } else if (srvScore >= 7.0) {
+        score += 12;
+        reasons.push(`resmi Türkiye garantili alındığında kurumsal servis (Evofone) desteğine sahip`);
+      } else if (srvScore >= 6.5) {
+        score += 2;
+      } else {
+        score -= 26;
+      }
+    } else if (c.service === 'balanced') {
+      if (srvScore >= 8.0) score += 10;
+      else if (srvScore < 5.5) score -= 8;
     }
 
     const caveats = {
@@ -1237,7 +1352,7 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: 0.01, rootMargin: '120px 0px 120px 0px' });
 
       items.forEach((el) => io.observe(el));
     }
@@ -1260,6 +1375,9 @@
 
   initMatrix();
   renderMatrix();
+
+  renderServiceLedger();
+  initChecklist();
 
   initConfigurator();
   renderConfigurator();

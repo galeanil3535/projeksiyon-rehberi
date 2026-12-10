@@ -22,9 +22,10 @@
 
       <nav class="nav-strip" aria-label="Bölümler">
         <a href="#perde-testi">Perde Testi</a>
-        <a href="#monografi">Cihaz Monografileri</a>
-        <a href="#fizik-tezgahi">Refleks &amp; Akustik</a>
+        <a href="#monografi">Cihazlar</a>
+        <a href="#fizik-tezgahi">Refleks &amp; Fan</a>
         <a href="#teknik-defter">Teknik Defter</a>
+        <a href="#servis-garanti">Servis &amp; Garanti</a>
       </nav>
 
       <a class="nav-action" href="#oda-krokisi">
@@ -320,6 +321,69 @@
     </section>
 
     <!-- ================================================================
+         ACT V-B · TÜRKİYE SERVİS & GARANTİ DOSYASI
+         ================================================================ -->
+    <section id="servis-garanti" class="service-section" data-theme="dark">
+      <div class="wrap">
+        <div class="band-header reveal">
+          <h2 class="band-h2">Türkiye servis ve garanti gerçeği: arıza çıktığında kim karşında?</h2>
+          <p class="band-lead">
+            Projeksiyon optiği hassas bir donanımdır; toz lekesi, fan arızası veya ölü pikselde cihazın kağıt üstü parlaklığından çok <strong>arkasındaki yetkili servis ağı</strong> belirleyici olur. 7 markanın doğrulanmış Türkiye servis karnesi, Şikayetvar riskleri ve ilk 15 dakika muayene rehberi.
+          </p>
+        </div>
+
+        <div class="service-filter-bar reveal">
+          <div class="service-switch" id="serviceFilter" role="group" aria-label="Servis türü filtresi">
+            <button type="button" class="is-active" data-srv-cat="all">Tüm 7 Marka (Skora Göre)</button>
+            <button type="button" data-srv-cat="corporate">Kurumsal TR Servisi Olanlar</button>
+            <button type="button" data-srv-cat="importer">İthalatçı / Lisanslı (Dikkat)</button>
+          </div>
+          <span class="mono" style="font-size:0.74rem; color:var(--dark-ink-3);">TECPRO · KVK · EVOFONE · SCREENEO · 10NOO · ŞİKAYETVAR KAYITLARI</span>
+        </div>
+
+        <div class="service-ledger reveal" id="serviceLedger"></div>
+
+        <div class="service-tools-grid reveal">
+          <div class="checklist-pane">
+            <div class="checklist-head">
+              <h3>Kutu Açılışında İlk 15 Dakika Muayene Listesi</h3>
+              <span class="mono" id="chkProgress" style="font-size:0.8rem; color:#FF8E7B;">0 / 6 tamamlandı</span>
+            </div>
+            <p style="margin:0; font-size:0.86rem; color:var(--dark-ink-2);">
+              Kargo eline ulaştığında aşağıdakileri sırayla uygula ve işaretle (işaretlerin tarayıcında kaydedilir). Sorun yakalarsan tamir yerine doğrudan 14 gün içinde iade/değişim hakkını kullan.
+            </p>
+            <div class="chk-items" id="inspectionChecklist"></div>
+          </div>
+
+          <div class="rights-pane">
+            <h3>6502 Sayılı Kanun: Bilmen Gereken 4 Hak</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--dark-ink-2);">
+              İthalatçı servislerin “kutu açılmış, iade olmaz” veya “tozlu ortam kullanıcı hatası” yanıtlarına karşı elindeki yasal kalkanlar:
+            </p>
+            <div class="rights-list">
+              <div class="rights-row">
+                <span class="rights-k">14 GÜN KOŞULSUZ CAYMA HAKKI</span>
+                <p class="rights-v">İnternetten alınan projeksiyonlarda ürünü kontrol amaçlı açıp denemiş olman cayma hakkını ortadan kaldırmaz; kutu ve aksesuarlar eksiksizse 14 gün içinde koşulsuz iade hakkın vardır.</p>
+              </div>
+              <div class="rights-row">
+                <span class="rights-k">İLK 6 AY AYIPLI MAL KARİNESİ</span>
+                <p class="rights-v">Teslimden sonraki ilk 6 ayda ortaya çıkan ölü piksel, toz lekesi veya fan arızasının teslim anında mevcut olduğu varsayılır — “kullanıcı hatası” olduğunu ispat yükü satıcıya/servise aittir.</p>
+              </div>
+              <div class="rights-row">
+                <span class="rights-k">20 İŞ GÜNÜ AZAMİ TAMİR SÜRESİ</span>
+                <p class="rights-v">Cihaz yetkili servise ulaştıktan sonra 20 iş günü içinde onarılamazsa (parça yurtdışından bekleniyor bahanesi süreyi durdurmaz), bedel iadesi veya sıfırıyla değişim talep edebilirsin.</p>
+              </div>
+              <div class="rights-row">
+                <span class="rights-k">ÜCRETSİZ E-DEVLET THH BAŞVURUSU</span>
+                <p class="rights-v">Haksız servis ücreti veya “sorun görülmedi” reddinde fatura, kutu açılış videosu ve servis fişiyle e-Devlet üzerinden Tüketici Hakem Heyeti’ne dakikalar içinde başvurabilirsin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
          ACT VI · ARCHITECTURAL ROOM FLOORPLAN CONFIGURATOR
          ================================================================ -->
     <section id="oda-krokisi" class="floorplan-section" data-theme="dark">
@@ -396,6 +460,15 @@
                 <button type="button" class="cfg-btn is-selected" data-val="balanced">Komple denge</button>
                 <button type="button" class="cfg-btn" data-val="sealed">Kapalı optik (tozsuz)</button>
                 <button type="button" class="cfg-btn" data-val="quiet">Maks. ışık &amp; sessizlik</button>
+              </div>
+            </div>
+
+            <div class="cfg-q" data-cfg="service">
+              <span class="cfg-label">Türkiye Servis &amp; Garanti Desteği</span>
+              <div class="cfg-opts">
+                <button type="button" class="cfg-btn is-selected" data-val="strict">Kurumsal TR Servis Şart</button>
+                <button type="button" class="cfg-btn" data-val="balanced">Önemli ama F/P dengeli</button>
+                <button type="button" class="cfg-btn" data-val="any">Fark etmez, en iyi donanım</button>
               </div>
             </div>
           </div>
