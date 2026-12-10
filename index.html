@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optik Tezgâh — 5 Ev Tipi Full HD Projeksiyon Derin Karşılaştırması</title>
+  <meta name="description" content="Wanbo Vali 1 Pro, Wanbo X5S, Xiaomi Smart Projector L1 Pro, ViewSonic LX60HD ve Philips NeoPix 150 canlı optik simülatör, lab ölçümleri ve TR/Global kullanıcı dosyaları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="#optik-tezgah">
+        <span class="brand-lens" aria-hidden="true"></span>
+        <span>Optik Tezgâh</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Bölümler">
+        <a href="#optik-tezgah" class="active">Simülatör</a>
+        <a href="#fizik-gercegi">Lümen Gerçeği</a>
+        <a href="#laboratuvar">Gecikme &amp; Fan</a>
+        <a href="#matris">Teknik Matris</a>
+        <a href="#yorumlar">Kullanıcı Dosyaları</a>
+      </nav>
+
+      <a class="nav-cta" href="#karar-sihirbazi">
+        <span>Odam İçin Seç</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         1. FIRST VIEWPORT: CANLI OPTİK TEZGÂH (PROJECTION BENCH)
+         ================================================================ -->
+    <section id="optik-tezgah" class="bench-hero">
+      <div class="container">
+        <div class="bench-header">
+          <div>
+            <h1 class="bench-title">Beş projeksiyon, tek karanlık oda: ışık yalan söylemez.</h1>
+          </div>
+          <div>
+            <p class="bench-subtitle">
+              Wanbo Vali 1 Pro, Wanbo X5S, Xiaomi L1 Pro, ViewSonic LX60HD ve Philips NeoPix 150.
+              Oda ışığını aç, mesafeyi değiştir ve her cihazın gerçek kalibreli parlaklığını canlı gör.
+            </p>
+            <div class="bench-actions">
+              <a class="btn-primary" href="#karar-sihirbazi">
+                <span>Sana Hangisi Uygun?</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn-ghost" href="#matris">21 Özelliklik Matris</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Model Selector Rail -->
+        <div class="model-rail" id="modelRail" role="tablist" aria-label="Projeksiyon modeli seçin"></div>
+
+        <!-- Live Optical Stage -->
+        <div class="bench-stage">
+          <div class="canvas-chamber">
+            <canvas id="projectionCanvas" width="320" height="240" aria-label="Canlı projeksiyon ışık konisi ve perde parlaklık simülasyonu"></canvas>
+            <div class="chamber-hud">
+              <div class="hud-readout-group">
+                <div class="hud-item">
+                  <span class="hud-label">Ekran</span>
+                  <span class="hud-value" id="hudDiagonal">88 inç</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">Genişlik × Yükseklik</span>
+                  <span class="hud-value" id="hudCm">195 × 110 cm</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">Perde Işığı</span>
+                  <span class="hud-value" id="hudNits">64 nit</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">Atım Oranı</span>
+                  <span class="hud-value" id="hudThrow">1.35:1</span>
+                </div>
+              </div>
+              <div class="hud-status is-good" id="hudStatus">Karanlık odada çok net</div>
+            </div>
+          </div>
+
+          <aside class="bench-console" aria-label="Optik simülatör kontrolleri">
+            <div>
+              <div class="console-head">
+                <div>
+                  <h2 class="console-model-title" id="consoleName">Wanbo Vali 1 Pro</h2>
+                  <p class="console-model-role" id="consoleRole">En Dengeli Her Şey Dahil Paket</p>
+                </div>
+                <span class="console-badge" id="consolePrice">~18.800 TL</span>
+              </div>
+
+              <div class="control-stack" style="margin-top: 16px;">
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label class="slider-label" for="ambientSlider">Oda Işığı (Ortam Aydınlığı)</label>
+                    <span class="slider-val" id="ambientLabel">Zifiri Karanlık (0%)</span>
+                  </div>
+                  <input type="range" id="ambientSlider" min="0" max="100" value="8" />
+                  <div class="slider-scale">
+                    <span>Zifiri karanlık</span>
+                    <span>Loş abajur</span>
+                    <span>Gündüz perde</span>
+                  </div>
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label class="slider-label" for="distanceSlider">Duvar / Perde Mesafesi</label>
+                    <span class="slider-val" id="distanceLabel">2.6 m</span>
+                  </div>
+                  <input type="range" id="distanceSlider" min="1.2" max="4.0" step="0.1" value="2.6" />
+                  <div class="slider-scale">
+                    <span>1.2 m</span>
+                    <span>2.6 m</span>
+                    <span>4.0 m</span>
+                  </div>
+                </div>
+
+                <div class="toggle-row">
+                  <button type="button" class="toggle-pill is-on" id="calibratedToggle" aria-pressed="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>Gerçek Kalibreli</span>
+                  </button>
+                  <button type="button" class="toggle-pill" id="ceilingToggle" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                    <span>Tavana Çevir</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="console-specs" id="consoleSpecs"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. IVORY SPECIMEN SHEET: 1-LCD + LED FİZİĞİ VE LÜMEN GERÇEĞİ
+         ================================================================ -->
+    <section id="fizik-gercegi" class="ivory-band">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2 class="section-h2">Beşinin de ortak gerçeği: tek panelli LCD fiziği ve lümen makyajı.</h2>
+          <p class="section-lead">
+            Bu beş cihazın hiçbiri DLP değil. Hepsi 1-LCD + LED mimarisini kullanıyor. Satın almadan önce katalogda yazanlarla duvara düşen arasındaki dört temel farkı bilmek hayal kırıklığını sıfırlar.
+          </p>
+        </div>
+
+        <div class="physics-grid reveal">
+          <div class="lumen-truth-panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Kağıt Üstü İddia vs Gerçek Kalibreli Işık</h3>
+              <div class="mode-switch" role="group" aria-label="Lümen görünüm modu">
+                <button type="button" class="is-active" data-lumen-mode="both">İkisini Göster</button>
+                <button type="button" data-lumen-mode="real">Sadece Gerçek</button>
+              </div>
+            </div>
+
+            <div class="lumen-bars" id="lumenBars"></div>
+
+            <div class="lumen-legend">
+              <span><span class="legend-dot" style="background: #151311;"></span>Kalibreli film modunda gerçek çıkış</span>
+              <span><span class="legend-dot" style="background: rgba(21,19,17,0.18); border: 1px dashed rgba(21,19,17,0.45);"></span>Fabrika katalog iddiası (Parlak mod)</span>
+            </div>
+          </div>
+
+          <div class="truth-list">
+            <article class="truth-item">
+              <div class="truth-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </div>
+              <div>
+                <h3>Hiçbiri gündüz TV yerine geçmez</h3>
+                <p>Katalogda 900 veya 1100 ANSI yazsa da kalibreli film modunda gerçek ışık %35–50 düşer. <strong>Wanbo X5S</strong> loş odada en dirençli modeldir; <strong>Philips NeoPix 150</strong> (250 lm) ise zifiri karanlık ve maks 80 inç dışında erir.</p>
+              </div>
+            </article>
+
+            <article class="truth-item">
+              <div class="truth-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3>Kapalı optik motor = toz lekesine kalkan</h3>
+                <p>1-LCD projeksiyonların baş belası, panele giren tozun ekranda bulanık beyaz/gri leke yapmasıdır. <strong>Xiaomi L1 Pro</strong>, <strong>ViewSonic LX60HD</strong> ve <strong>Wanbo X5S</strong> kapalı optik yapıya sahipken, <strong>Vali 1 Pro</strong> yarı kapalı yapıdadır.</p>
+              </div>
+            </article>
+
+            <article class="truth-item">
+              <div class="truth-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              </div>
+              <div>
+                <h3>Gökkuşağı efekti yok, ama siyahlar hafif gri</h3>
+                <p>DLP olmadığı için baş ağrıtan gökkuşağı efekti (RBE) yaşanmaz. Buna karşın zifiri karanlık sahnelerde mutlak siyah yerine koyu gri taban görülür; <strong>ViewSonic LX60HD</strong> 4200:1 kontrastıyla koyu sahnede en derin siyahı verir.</p>
+              </div>
+            </article>
+
+            <article class="truth-item">
+              <div class="truth-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <h3>DRM / Lisans tuzağını atlama</h3>
+                <p><strong>Vali 1 Pro</strong>, <strong>L1 Pro</strong> ve <strong>LX60HD</strong> resmi Google TV &amp; Netflix 1080p lisanslıdır. <strong>X5S</strong> VIDAA ile resmi Netflix açar ama APK almaz. <strong>NeoPix 150</strong> ise Smart TV’sizdir; telefondan Netflix yansıtırsan telif yüzünden siyah ekran verir.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. CANLI LABORATUVAR: INPUT LAG + FAN dB + SİSTEM EKOSİSTEMİ
+         ================================================================ -->
+    <section id="laboratuvar" class="dark-band">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2 class="section-h2">Katalogda gizlenen iki gerçek: oyun gecikmesi ve fan uğultusu.</h2>
+          <p class="section-lead">
+            Rakamlar tek başına bir şey anlatmaz. Aşağıdaki canlı laboratuvar kutularında 163 ms gecikmenin nasıl hissettirdiğini imlecinle dene ve 26 dB ile 40 dB arasındaki akustik uçurumu gör (istersen dinle).
+          </p>
+        </div>
+
+        <div class="lab-grid reveal">
+          <!-- Input Lag Simulator -->
+          <div class="lab-module">
+            <div class="lab-module-head">
+              <div>
+                <h3>Input Lag Canlı Hissetme Testi</h3>
+                <p class="lab-desc">İmleci kutunun içinde hızla gezdir. Beyaz halka gerçek komutun, yeşil nokta <strong>Vali 1 Pro (~42 ms)</strong>, kırmızı nokta ise RTINGS’in ölçtüğü <strong>ViewSonic LX60HD (163 ms)</strong> tepkisidir.</p>
+              </div>
+            </div>
+
+            <div class="lag-arena" id="lagArena" aria-label="Input lag karşılaştırma alanı">
+              <div class="lag-grid-lines"></div>
+              <div class="lag-dot lag-dot-viewsonic" id="dotViewsonic"></div>
+              <div class="lag-dot lag-dot-wanbo" id="dotWanbo"></div>
+              <div class="lag-dot lag-dot-real" id="dotReal"></div>
+              <div class="lag-arena-hint">
+                <span>İmleci (veya parmağını) gezdir</span>
+                <span class="mono">Beyaz: 0 ms · Yeşil: 42 ms · Kırmızı: 163 ms</span>
+              </div>
+            </div>
+
+            <div class="lag-bars" id="lagBars"></div>
+          </div>
+
+          <!-- Fan Noise dB Simulator -->
+          <div class="lab-module">
+            <div class="lab-module-head">
+              <div>
+                <h3>Fan Gürültüsü (dB) Akustik Tezgâhı</h3>
+                <p class="lab-desc">Desibel logaritmik artar: <strong>40 dB</strong>, <strong>26 dB</strong>’den sadece %50 değil, insan kulağı için yaklaşık <strong>2.5–3 kat daha gürültülü</strong> algılanır.</p>
+              </div>
+            </div>
+
+            <div class="noise-stage">
+              <canvas id="noiseCanvas" width="300" height="112" aria-label="Canlı fan gürültüsü dalga formu"></canvas>
+              <div class="noise-controls">
+                <div class="noise-pills" id="noisePills"></div>
+                <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span id="soundBtnText">Göreceli Sesi Dinle</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="noise-verdict" id="noiseVerdict"></p>
+          </div>
+        </div>
+
+        <!-- Ecosystem & Audio Connectivity Strip -->
+        <div class="ecosystem-strip reveal">
+          <div class="eco-col">
+            <div class="eco-head">
+              <span class="eco-name">Google TV (Tam Özgürlük)</span>
+              <span class="eco-tag ok">Widevine L1 + APK</span>
+            </div>
+            <div class="eco-models">Vali 1 Pro · Xiaomi L1 Pro · ViewSonic LX60HD</div>
+            <p class="eco-desc">
+              Resmi Netflix 1080p, Prime, Disney+, YouTube, Tod/Exxen/Gain ve Google Play Store. Not: <strong>Vali 1 Pro</strong> 32 GB depolama ile en rahat alan; <strong>LX60HD</strong> yalnızca ~4 GB boş alan bırakır.
+            </p>
+          </div>
+
+          <div class="eco-col">
+            <div class="eco-head">
+              <span class="eco-name">VIDAA Smart TV OS</span>
+              <span class="eco-tag mid">Hızlı ama Kapalı</span>
+            </div>
+            <div class="eco-models">Wanbo X5S</div>
+            <p class="eco-desc">
+              Hisense TV’lerden tanıdık hafif sistem. 1 GB RAM ile bile akıcı açılır, resmi Netflix/YouTube/Prime sorunsuz çalışır. Ancak Google Play ve APK yükleme (Stremio, IPTV vb.) yoktur.
+            </p>
+          </div>
+
+          <div class="eco-col">
+            <div class="eco-head">
+              <span class="eco-name">Smart TV Yok (Yansıtma)</span>
+              <span class="eco-tag warn">Harici Cihaz Şart</span>
+            </div>
+            <div class="eco-models">Philips NeoPix 150</div>
+            <p class="eco-desc">
+              Dahili uygulama mağazası yok. Telefon ekranını kablosuz yansıtır ama Netflix/Prime DRM yüzünden siyah ekran verir. Kutudan çıkan USB-C→HDMI kablo veya Mi/Fire Stick ile kullanılmalı.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. TAM TEKNİK MATRİS & İKİLİ KARŞILAŞTIRMA
+         ================================================================ -->
+    <section id="matris" class="dark-band" style="background: #0F0D0B;">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2 class="section-h2">21 teknik kalemde eksiksiz karşılaştırma matrisi.</h2>
+          <p class="section-lead">
+            İstersen 5 modeli yan yana incele, istersen kafandaki iki adayı seçip diğerlerini kısarak birebir kıyasla. Yeşil vurgular o satırın en güçlüsünü, kırmızı vurgular kritik zayıflığı gösterir.
+          </p>
+        </div>
+
+        <div class="matrix-toolbar reveal">
+          <div class="compare-selectors">
+            <label for="compareA" class="sr-only">Birinci model</label>
+            <select id="compareA" class="compare-select">
+              <option value="all">Tüm 5 Modeli Göster</option>
+            </select>
+            <span class="vs-chip" id="vsChip" style="display: none;">VS</span>
+            <label for="compareB" class="sr-only">İkinci model</label>
+            <select id="compareB" class="compare-select" style="display: none;"></select>
+          </div>
+
+          <button type="button" class="toggle-pill" id="diffToggle" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 12h14"/></svg>
+            <span>Sadece Kritik Farkları Vurgula</span>
+          </button>
+        </div>
+
+        <div class="matrix-wrap reveal">
+          <table class="spec-table" id="specTable">
+            <thead id="specTableHead"></thead>
+            <tbody id="specTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. YURTİÇİ & YURTDIŞI KULLANICI DOSYALARI (IVORY BAND)
+         ================================================================ -->
+    <section id="yorumlar" class="ivory-band">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2 class="section-h2">Yurtiçi ve yurtdışı gerçek kullanıcı dosyaları.</h2>
+          <p class="section-lead">
+            Hepsiburada, Trendyol, DonanımHaber ve Şikayetvar kayıtları ile RTINGS laboratuvarı, Reddit <code>r/budgetprojectors</code> ve bağımsız YouTube ölçümlerinden süzülmüş filtresiz artılar, eksiler ve kronik riskler.
+          </p>
+        </div>
+
+        <div class="dossier-tabs reveal" id="dossierTabs" role="tablist" aria-label="Kullanıcı dosyası seçin"></div>
+        <div class="dossier-sheet reveal" id="dossierSheet"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. İNTERAKTİF KARAR SİHİRBAZI (SENİN ODAN İÇİN TEK MODEL)
+         ================================================================ -->
+    <section id="karar-sihirbazi" class="dark-band">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2 class="section-h2">Altı soruda senin odan için tek model.</h2>
+          <p class="section-lead">
+            Pazarlama puanı değil; fizik, bütçe ve gerçek kullanım kısıtlarıyla çalışan ağırlıklı karar motoru. Tercihlerini değiştirdikçe 5 modelin uyumluluk sırası canlı güncellenir.
+          </p>
+        </div>
+
+        <div class="wizard-grid reveal">
+          <div class="wizard-form" id="wizardForm">
+            <div class="q-group" data-q="room">
+              <span class="q-label">1. İzleyeceğin oda ne kadar karanlık?</span>
+              <div class="q-options">
+                <button type="button" class="q-opt is-selected" data-val="dark">Zifiri karanlık / kalın perde</button>
+                <button type="button" class="q-opt" data-val="dim">Loş akşam / hafif sokak ışığı</button>
+                <button type="button" class="q-opt" data-val="bright">Kısmen aydınlık salon</button>
+              </div>
+            </div>
+
+            <div class="q-group" data-q="budget">
+              <span class="q-label">2. Bütçe tavanın ne?</span>
+              <div class="q-options">
+                <button type="button" class="q-opt" data-val="10k">~10.000 TL altı</button>
+                <button type="button" class="q-opt" data-val="17k">~17.500 TL’ye kadar</button>
+                <button type="button" class="q-opt is-selected" data-val="20k">~20.000 TL bandı OK</button>
+              </div>
+            </div>
+
+            <div class="q-group" data-q="ceiling">
+              <span class="q-label">3. Yataktan tavana yansıtma önemli mi?</span>
+              <div class="q-options">
+                <button type="button" class="q-opt is-selected" data-val="yes">Evet, dahili döner ayak olsun</button>
+                <button type="button" class="q-opt" data-val="no">Hayır, sabit sehpa / tripod</button>
+              </div>
+            </div>
+
+            <div class="q-group" data-q="os">
+              <span class="q-label">4. Akıllı sistem beklentin nedir?</span>
+              <div class="q-options">
+                <button type="button" class="q-opt is-selected" data-val="full">Google TV + her uygulama / APK</button>
+                <button type="button" class="q-opt" data-val="basic">Sadece Netflix, YouTube, Prime yeter</button>
+                <button type="button" class="q-opt" data-val="external">Elimde TV Stick / Laptop zaten var</button>
+              </div>
+            </div>
+
+            <div class="q-group" data-q="gaming">
+              <span class="q-label">5. Konsol veya PC oyunu oynayacak mısın?</span>
+              <div class="q-options">
+                <button type="button" class="q-opt" data-val="yes">Evet (PS5 / Xbox / Switch / PC)</button>
+                <button type="button" class="q-opt is-selected" data-val="no">Hayır, sadece film / dizi / maç</button>
+              </div>
+            </div>
+
+            <div class="q-group" data-q="priority">
+              <span class="q-label">6. Hangisi senin için kırılma noktası?</span>
+              <div class="q-options">
+                <button type="button" class="q-opt is-selected" data-val="balanced">Her şey dengeli olsun</button>
+                <button type="button" class="q-opt" data-val="sealed">Toz girmesin (tam kapalı optik)</button>
+                <button type="button" class="q-opt" data-val="quiet">Maksimum sessizlik + parlaklık</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-result" id="wizardResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-mark">
+        <span class="brand-lens" aria-hidden="true"></span>
+        <span>Optik Tezgâh</span>
+      </div>
+      <p class="footer-note">
+        Teknik veriler üretici veri sayfaları, RTINGS laboratuvar ölçümleri, Notebookcheck, Reddit <code>r/budgetprojectors</code>, Hepsiburada, Trendyol, DonanımHaber ve Şikayetvar kayıtlarından derlenmiştir. Türkiye fiyatları Aralık 2026 ortalama piyasa aralığını yansıtır; anlık kampanyalara göre değişebilir.
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
