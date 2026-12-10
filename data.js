@@ -1,4 +1,4 @@
-// Tüm 5 projeksiyon modeline ait doğrulanmış teknik veriler, lab ölçümleri ve TR/Global yorum özeti (Aralık 2026)
+// 5 Full HD 1-LCD LED Projeksiyon — Doğrulanmış teknik veriler, bağımsız ölçümler ve TR/Global yorum arşivi (Aralık 2026)
 
 window.PROJECTOR_DATA = [
   {
@@ -6,10 +6,14 @@ window.PROJECTOR_DATA = [
     name: 'Wanbo Vali 1 Pro',
     shortName: 'Vali 1 Pro',
     brand: 'Wanbo',
+    image: 'assets/hw-vali-1-pro.jpg',
+    code: 'WB-V1P',
     role: 'En Dengeli Her Şey Dahil Paket',
+    shortVerdict: 'Gimbal + Google TV + MEMC',
     priceMin: 14800,
     priceTypical: 18800,
     priceLabel: '~18.800 TL',
+    priceShort: '18.800 TL',
     priceNote: 'Kampanyada 14.800 TL bandını gördü',
     panel: '1-LCD + LED',
     lampLife: '30.000 saat',
@@ -43,11 +47,11 @@ window.PROJECTOR_DATA = [
     fanDb: 28,
     fanLabel: '≤28 dB (Sessiz)',
     inputLagMs: 42,
-    inputLagLabel: 'Orta (~40–45 ms · Oyun/PC Modu)',
+    inputLagLabel: '~42 ms (Oyun/PC Modu)',
     gamingViable: true,
     hdmi: 'HDMI 2.1 (ARC / eARC)',
     hasArc: true,
-    ports: '1× HDMI 2.1 eARC, 1× USB 2.0, 3.5 mm AUX',
+    ports: '1× HDMI 2.1 eARC · 1× USB 2.0 · 3.5 mm AUX',
     wifi: 'Dual-Band Wi-Fi 5',
     bluetooth: 'Bluetooth 5.0',
     hasBluetooth: true,
@@ -58,50 +62,53 @@ window.PROJECTOR_DATA = [
     dimensions: '254 × 189 × 228 mm',
     powerW: 106,
     trScore: '4.8 / 5',
-    accent: '#E89B3C',
     verdictSummary:
-      'Dahili 200° gimbal ayağı, resmi Netflix lisanslı Google TV (32 GB), MEMC hareket akıcılığı, 12W dolgun sesi ve HDMI eARC ile donanım olarak en eksiksiz cihaz. Tek gerçek dikkat noktası: tam hermetik kapalı optik motor olmaması ve ithalatçı servis riski.',
+      'Dahili 200° gimbal ayağı, resmi Netflix lisanslı Google TV (32 GB), MEMC hareket akıcılığı, 12W dolgun sesi ve HDMI eARC ile donanım olarak en eksiksiz cihaz. Tek gerçek dikkat noktası tam hermetik kapalı optik motor olmaması ve ithalatçı servis riski.',
     pros: [
-      'Ekstra tripod veya sehpa aramadan tek elle duvardan tavana dönen 200° gimbal stand',
+      'Ekstra tripod aramadan tek elle duvardan tavana dönen 200° dahili gimbal ayak',
       'Google TV (Android 14) + 32 GB depolama + resmi Widevine L1 Netflix ve tam APK özgürlüğü',
-      'MEMC teknolojisi ile maç ve hızlı aksiyon sahnelerinde akıcılık artışı',
-      '500cc ses odalı 2×6W (12W) Dolby Audio hoparlör — çoğu kullanıcı harici hoparlör aramıyor',
-      'HDMI 2.1 (ARC/eARC) ve Oyun/PC modu ile gündelik konsol kullanımına uygun'
+      'MEMC teknolojisi ile maç ve hızlı kamera geçişlerinde akıcılık artışı',
+      '500cc ses odalı 2×6W (12W) Dolby Audio hoparlör — çoğu kullanıcı harici ses aramıyor',
+      'HDMI 2.1 (ARC/eARC) ve Oyun/PC modu ile gündelik konsol kullanımına uyumlu'
     ],
     cons: [
-      'Tam hermetik kapalı optik motor değil; bazı kullanıcılar karanlık sahnede beyaz toz/leke bildirmiş',
-      '900 ANSI iddiasına rağmen kalibreli film modunda gerçek ışık ~350–450 ANSI bandında',
-      'MEMC ayarı kapalı veya uyumsuzken bazı dahili uygulamalarda hafif kare atlama (micro-stutter)',
-      '1.35:1 atım oranı diğerlerinden biraz dar; 100 inç için yaklaşık 3.0 m mesafe istiyor'
+      'Tam hermetik kapalı optik motor değil; nadir de olsa karanlık sahnede toz/beyaz leke bildirilmiş',
+      '900 ANSI iddiasına rağmen kalibreli film modunda gerçek çıkış ~350–450 ANSI bandında',
+      'MEMC ayarı kapalı/uyumsuzken bazı dahili uygulamalarda hafif kare atlama (micro-stutter)',
+      '1.35:1 atım oranı diğerlerinden biraz dar; 100 inç için ~3.0 m mesafe istiyor'
     ],
     reviewsTR: {
       source: 'Hepsiburada · Trendyol · DonanımHaber · Şikayetvar',
       highlights: [
-        'HB ve Trendyol ortalaması ~4.8/5; kullanıcıların büyük kısmı “akşamları televizyonu aratmıyor” diyor.',
+        'Hepsiburada ve Trendyol ortalaması ~4.8/5; kullanıcıların çoğu “akşamları TV aratmıyor” diyor.',
         'Gimbal ayakla tavana yansıtıp yataktan izlemek en çok övülen günlük kullanım senaryosu.',
-        'Şikayetvar tarafında az sayıda kullanıcı ölü piksel, karanlık sahnede beyaz leke ve hoparlör kesilmesi yaşamış; ithalatçı servislerin “sorun görülmedi” yanıtı en büyük risk olarak öne çıkıyor.'
+        'Şikayetvar’da nadir ölü piksel, beyaz leke ve hoparlör kesilmesi kayıtları var; ithalatçı servislerin geri çevirme riski nedeniyle satıcı seçimi kritik.'
       ]
     },
     reviewsGlobal: {
       source: 'Reddit r/budgetprojectors · YouTube Testleri',
       highlights: [
-        'Fiyat sınıfında renk doygunluğu, keskin metin okunabilirliği ve hızlı ASA 3.0 kurulumu övülüyor.',
-        'Bağımsız ölçümlerde merkez parlaklığı güçlü ama köşelerde 1-LCD tipik hafif düşüş ve zifiri karanlıkta griye çalan siyahlar not ediliyor.',
+        'Sınıfına göre canlı renk doygunluğu, keskin metin okunabilirliği ve hızlı ASA 3.0 kurulumu övülüyor.',
+        'Merkez parlaklığı güçlü; ancak 1-LCD doğası gereği zifiri karanlıkta siyahlar hafif griye çalıyor.',
         'Oyun/PC modu açıldığında GTA/RPG gibi gündelik konsol oyunlarında gecikme makul bulunuyor.'
       ]
     },
     buyingTip:
-      'Resmi veya yüksek puanlı kurumsal satıcıdan al; kutuyu açtığın ilk gün tam siyah ve tam beyaz test ekranı açıp toz lekesi / ölü piksel kontrolü yap.'
+      'Kurumsal veya yüksek puanlı satıcıdan al; kutuyu açtığın ilk gün tam siyah ve tam beyaz test ekranı açıp toz lekesi / ölü piksel kontrolü yap.'
   },
   {
     id: 'wanbo-x5s',
     name: 'Wanbo X5S',
     shortName: 'Wanbo X5S',
     brand: 'Wanbo',
+    image: 'assets/hw-wanbo-x5s.jpg',
+    code: 'WB-X5S',
     role: 'En Parlak ve En Sessiz F/P Canavarı',
+    shortVerdict: '1100 ANSI · 26 dB · VIDAA',
     priceMin: 16499,
     priceTypical: 16500,
     priceLabel: '~16.500 TL',
+    priceShort: '16.500 TL',
     priceNote: '16.500 – 17.000 TL aralığı',
     panel: '1-LCD + LED',
     lampLife: '20.000+ saat',
@@ -135,11 +142,11 @@ window.PROJECTOR_DATA = [
     fanDb: 26,
     fanLabel: '~26 dB (En sessiz)',
     inputLagMs: 48,
-    inputLagLabel: 'Orta (~45–55 ms · MT9660 ile iyileştirilmiş)',
+    inputLagLabel: '~48 ms (MT9660 iyileştirmeli)',
     gamingViable: true,
     hdmi: 'HDMI 2.1 (eARC)',
     hasArc: true,
-    ports: '1× HDMI 2.1 eARC, 2× USB-A, 3.5 mm AUX',
+    ports: '1× HDMI 2.1 eARC · 2× USB-A · 3.5 mm AUX',
     wifi: 'Dual-Band Wi-Fi 6',
     bluetooth: 'Bluetooth 5.0 (Çift yönlü · BT Hoparlör Modu)',
     hasBluetooth: true,
@@ -150,18 +157,17 @@ window.PROJECTOR_DATA = [
     dimensions: '252 × 246 × 115 mm',
     powerW: 105,
     trScore: '4.6 / 5',
-    accent: '#F0B44C',
     verdictSummary:
-      'Listedeki en yüksek parlaklık (1100 ANSI), en düşük fan sesi (~26 dB), Wi-Fi 6, HDMI eARC ve kapalı optik motoru 16.500 TL bandında sunuyor. Tek büyük tavizi Google TV yerine VIDAA OS kullanması — APK ve Google Play özgürlüğü yok.',
+      'Listedeki en yüksek parlaklık (1100 ANSI), en düşük fan sesi (~26 dB), Wi-Fi 6, HDMI eARC ve kapalı optik motoru 16.500 TL bandında sunuyor. Tek büyük tavizi Google TV yerine kapalı VIDAA OS kullanması — APK ve Google Play yok.',
     pros: [
-      'Listedeki en yüksek ışık gücü (1100 ANSI); hafif loş odalarda bile izlenebilir görüntü',
-      '~26 dB ile listedeki en sessiz soğutma sistemi',
-      'Toz korumalı kapalı optik motor + Wi-Fi 6 + HDMI 2.1 eARC + 2× USB-A portu',
-      'Çift yönlü Bluetooth 5.0: projeksiyonu kapatıp telefonundan müzik çalan 12W hoparlör gibi kullanabilme',
-      'Hafif VIDAA arayüzü sayesinde 1 GB RAM ile bile hızlı açılış ve resmi Netflix/YouTube/Prime'
+      'Listedeki en yüksek ışık gücü (1100 ANSI); hafif loş akşam odalarında bile canlı görüntü',
+      '~26 dB ile listedeki en sessiz soğutma sistemi — kütüphane sessizliği',
+      'Toz korumalı kapalı optik motor + Wi-Fi 6 + HDMI 2.1 eARC + 2× USB-A',
+      'Çift yönlü Bluetooth 5.0: cihazı kapatıp telefonundan 12W kablosuz hoparlör gibi kullanabilme',
+      'Hafif VIDAA işletim sistemi sayesinde 1 GB RAM ile bile hızlı açılış ve resmi Netflix/Prime'
     ],
     cons: [
-      'VIDAA OS kapalı ekosistem: Google Play Store, APK yükleme, Stremio veya her yerli platform uygulaması yok',
+      'VIDAA OS kapalı ekosistem: Google Play Store, APK yükleme, Stremio veya her yerli uygulama yok',
       'Dahili gimbal ayağı yok; tavana yansıtma veya açı vermek için harici tripod/askı gerekir',
       'Kasa hacmi (25.2 × 24.6 cm) Xiaomi L1 Pro ve Philips’e göre belirgin şekilde daha iri',
       'Otomatik keystone bazı açılarda ufak manuel ince ayar isteyebiliyor'
@@ -170,29 +176,33 @@ window.PROJECTOR_DATA = [
       source: 'DonanımHaber · Hepsiburada · Trendyol',
       highlights: [
         'DonanımHaber’de fiyat/parlaklık oranıyla benzer bütçe Çin modellerinin önüne koyuluyor.',
-        'Hafif aydınlık akşam odalarında bile tatmin edici netlik verdiği, telefon/PC yansıtmanın stabil olduğu vurgulanıyor.',
-        'En yaygın eleştiri VIDAA arayüzünün uygulama kısıtlılığı; elinde Mi Box / Apple TV / Fire Stick olanlar bunu hiç dert etmiyor.'
+        'Hafif aydınlık akşam odalarında bile net görüntü verdiği, kablosuz ekran yansıtmanın stabil olduğu vurgulanıyor.',
+        'En yaygın eleştiri VIDAA kısıtlılığı; elinde Mi Box / Apple TV / Fire Stick olanlar bunu hiç sorun etmiyor.'
       ]
     },
     reviewsGlobal: {
       source: 'YouTube İncelemeleri · Reddit',
       highlights: [
-        'Eski X5 serisindeki 100ms+ yüksek oyun gecikmesinin X5S’te MT9660 işlemciyle belirgin iyileştiği ancak rekabetçi FPS için hâlâ uygun olmadığı belirtiliyor.',
-        'Sınıfının üstünde kontrast ve sessiz fan performansı övülüyor; HDR10 desteği sinyal kabul etse de panelin dinamik aralığıyla sınırlı.'
+        'Eski X5 serisindeki 100ms+ gecikmenin X5S’te MT9660 ile belirgin iyileştiği ancak rekabetçi FPS için hâlâ önerilmediği not ediliyor.',
+        'Sınıfının üstünde kontrast ve sessiz fan performansı övülüyor; HDR10 desteği panelin doğal aralığıyla sınırlı.'
       ]
     },
     buyingTip:
-      'Sadece Netflix/YouTube/Prime izliyorsan veya zaten harici bir TV Stick / Apple TV / laptop bağlayacaksan 16.5K bandında en güçlü optik donanım bu.'
+      'Sadece Netflix/YouTube/Prime izliyorsan veya elinde zaten TV Stick / Apple TV / laptop varsa 16.5K bandında en güçlü optik donanım bu.'
   },
   {
     id: 'xiaomi-l1-pro',
     name: 'Xiaomi Smart Projector L1 Pro',
     shortName: 'Xiaomi L1 Pro',
     brand: 'Xiaomi',
+    image: 'assets/hw-xiaomi-l1-pro.jpg',
+    code: 'XM-L1P',
     role: 'Kompakt, Tam Kapalı Optik & Güvenli Tercih',
+    shortVerdict: 'Tam Kapalı Optik · 2.0 kg',
     priceMin: 18600,
     priceTypical: 19900,
     priceLabel: '~18.600 – 20.000 TL',
+    priceShort: '19.900 TL',
     priceNote: 'Listedeki en yüksek fiyat bandı',
     panel: '1-LCD + LED',
     lampLife: '30.000 saat',
@@ -226,11 +236,11 @@ window.PROJECTOR_DATA = [
     fanDb: 30,
     fanLabel: '≤30 dB (Makul)',
     inputLagMs: 45,
-    inputLagLabel: 'Orta (Switch / gündelik konsol OK)',
+    inputLagLabel: '~45 ms (Switch / gündelik OK)',
     gamingViable: true,
     hdmi: 'HDMI 2.1 (ARC)',
     hasArc: true,
-    ports: '1× HDMI 2.1 ARC, 1× USB, 3.5 mm kulaklık',
+    ports: '1× HDMI 2.1 ARC · 1× USB · 3.5 mm kulaklık',
     wifi: 'Dual-Band Wi-Fi 5',
     bluetooth: 'Bluetooth 5.0',
     hasBluetooth: true,
@@ -241,12 +251,11 @@ window.PROJECTOR_DATA = [
     dimensions: '210 × 189 × 128 mm',
     powerW: 120,
     trScore: '4.6 / 5',
-    accent: '#D98A4E',
     verdictSummary:
-      'ISO/IEC 21118 standardıyla dürüstçe ölçülmüş 400 ISO lümen, tam kapalı toz geçirmez optik motor, kompakt 2 kg kasa ve resmi Google TV. Ancak ~20.000 TL fiyatıyla parlaklık ve donanımda Wanbo’ların gerisinde kalıyor; indirimde anlamlı.',
+      'ISO/IEC 21118 standardıyla dürüst ölçülmüş 400 ISO lümen, tam kapalı toz geçirmez optik motor, kompakt 2 kg kasa ve resmi Google TV. Ancak ~20.000 TL fiyatıyla parlaklıkta Wanbo’ların gerisinde kalıyor; indirimde anlamlı.',
     pros: [
-      'Tam kapalı optik motor sayesinde 1-LCD projeksiyonların klasik “toz lekesi” sorununa karşı yüksek dayanıklılık',
-      'Kompakt gövde (2.0 kg), 1.21:1 kısa sayılabilecek atım oranı ve 1/4" standart kamera tripod uyumu',
+      'Tam kapalı optik motor sayesinde 1-LCD projeksiyonların klasik toz lekesi sorununa karşı yüksek dayanıklılık',
+      'Kompakt gövde (2.0 kg), 1.21:1 kısa atım oranı ve 1/4" standart kamera tripod uyumu',
       'Dürüst ISO/IEC 21118 ölçümü (400 ISO lümen), karanlık odada temiz keskinlik',
       'Lisanslı Google TV + Widevine L1 Netflix + HDMI 2.1 ARC + başarılı 10W Dolby hoparlör',
       'Çift döngülü soğutma ile aşırı ısınmadan ≤30 dB makul çalışma'
@@ -254,7 +263,7 @@ window.PROJECTOR_DATA = [
     cons: [
       '~19–20K TL fiyat etiketiyle parlaklıkta Wanbo X5S ve Vali 1 Pro’nun belirgin gerisinde',
       'Gündüz veya hafif ışıklı odada yetersiz; mutlaka kalın perde / karanlık ortam gerekiyor',
-      'Masa veya sehpa hafif sallanınca oto-fokus/keystone sensörü tekrar devreye girip görüntüyü kesebiliyor',
+      'Masa/sehpa ufak sallanınca oto-fokus sensörü tekrar devreye girip görüntüyü kesebiliyor',
       'Bazı kullanıcılar Google TV menü geçişlerinde ara sıra yavaşlık/takılma bildiriyor'
     ],
     reviewsTR: {
@@ -262,14 +271,14 @@ window.PROJECTOR_DATA = [
       highlights: [
         'Karanlık odada keskinliği, pratik oto-fokus’u ve harici hoparlör istemeyen Dolby sesi övülüyor.',
         'Sehpada en ufak sarsıntıda otomatik netlemenin tetiklenmesi en sık yazılan günlük pürüz (ayardan kapatılabiliyor).',
-        'Şikayetvar’da nadir de olsa ölü piksel, fan arızası, kendiliğinden kapanma ve Xiaomi yetkili servis değişim/iade süreçlerinin yavaşlığı şikayet edilmiş.'
+        'Şikayetvar’da nadir ölü piksel, fan arızası, kapanma ve Xiaomi yetkili servis süreçlerinin yavaşlığı şikayet edilmiş.'
       ]
     },
     reviewsGlobal: {
       source: 'Notebookcheck · Reddit · YouTube',
       highlights: [
-        '400 ISO lümenin temel L1’e (200 lm) göre ciddi iyileşme olduğu ancak kesinlikle karanlık yatak odası/akşam sineması cihazı olduğu vurgulanıyor.',
-        'Nintendo Switch ve Mario Kart gibi gündelik oyunlarda gecikme şaşırtıcı derecede kabul edilebilir; rekabetçi PS5/Xbox FPS için önerilmiyor.'
+        '400 ISO lümenin temel L1’e (200 lm) göre ciddi sıçrama olduğu ancak kesinlikle karanlık oda cihazı olduğu vurgulanıyor.',
+        'Nintendo Switch ve gündelik konsol oyunlarında gecikme kabul edilebilir; rekabetçi PS5/Xbox FPS için önerilmiyor.'
       ]
     },
     buyingTip:
@@ -280,10 +289,14 @@ window.PROJECTOR_DATA = [
     name: 'ViewSonic LX60HD',
     shortName: 'ViewSonic LX60HD',
     brand: 'ViewSonic',
+    image: 'assets/hw-viewsonic-lx60hd.jpg',
+    code: 'VS-LX60',
     role: 'Yüksek Karanlık Kontrast, Ama Gürültülü & Oyun Düşmanı',
+    shortVerdict: '4200:1 Kontrast · 163 ms Lag',
     priceMin: 14200,
     priceTypical: 17400,
     priceLabel: '~14.200 – 17.400 TL',
+    priceShort: '15.800 TL',
     priceNote: 'Satıcıya göre 14.2K’ya kadar düşebiliyor',
     panel: '1-LCD + LED',
     lampLife: '20.000 saat',
@@ -321,7 +334,7 @@ window.PROJECTOR_DATA = [
     gamingViable: false,
     hdmi: 'HDMI 1.4 (ARC Yok)',
     hasArc: false,
-    ports: '1× HDMI 1.4, 2× USB-A, AV-In, 3.5 mm AUX',
+    ports: '1× HDMI 1.4 · 2× USB-A · AV-In · 3.5 mm AUX',
     wifi: 'Dual-Band Wi-Fi 5',
     bluetooth: 'Bluetooth 5.0 (Giriş / Çıkış)',
     hasBluetooth: true,
@@ -332,7 +345,6 @@ window.PROJECTOR_DATA = [
     dimensions: '228 × 227 × 159 mm',
     powerW: 110,
     trScore: '4.4 / 5',
-    accent: '#D94B38',
     verdictSummary:
       'Köklü ViewSonic markası, tam kapalı optik motor, resmi Google TV ve RTINGS’in övdüğü 4200:1 karanlık sahne kontrastı artıları. Ancak 163 ms input lag (oyun imkânsız), ~40 dB yüksek fan sesi, HDR ve HDMI ARC olmaması çok ciddi handikaplar.',
     pros: [
@@ -345,7 +357,7 @@ window.PROJECTOR_DATA = [
     cons: [
       '163 ms ölçülen input lag — PS5/Xbox/PC oyunları için pratikte kullanılamaz',
       '~40 dB fan sesi listedeki en yüksek gürültü; sessiz sahnelerde belirgin duyuluyor',
-      'HDR desteği yok, kutudan çıktığı renk doğruluğu zayıf, yatay kamera kaydırmalarında (panning) judder yapıyor',
+      'HDR desteği yok, kutudan çıktığı renk doğruluğu zayıf, yatay kaydırmalarda (panning) judder yapıyor',
       'HDMI 1.4 portu ve ARC/eARC yok — soundbar’ı HDMI’dan bağlayamazsın',
       '3.12 kg ile en ağır gövde ve yalnızca ~4 GB kullanılabilir uygulama depolaması'
     ],
@@ -353,14 +365,14 @@ window.PROJECTOR_DATA = [
       source: 'Hepsiburada · Trendyol · Şikayetvar',
       highlights: [
         'Gece tam karanlıkta görüntü netliği, dahili Google TV rahatlığı ve Bluetooth ses bağlantısı beğeniliyor.',
-        'Türkiye yorumlarında en çok tekrarlanan iki şikayet: yüksek fan sesi ve gündüz/ışıklı odada görüntünün yetersiz kalması.',
+        'Türkiye yorumlarında en çok tekrarlanan iki şikayet: yüksek fan sesi ve ışıklı odada yetersizlik.',
         'Şikayetvar’da nadir sıfır üründe lens içi leke ve ışık sızması bildirimleri bulunuyor.'
       ]
     },
     reviewsGlobal: {
       source: 'RTINGS Lab Testi · Reddit',
       highlights: [
-        'RTINGS, kalibrasyon sonrası parlaklığı “çok sönük” olarak niteliyor; koyu sahne kontrastının yüksek görünmesinde düşük ışık çıkışının da payı olduğunu belirtiyor.',
+        'RTINGS, kalibrasyon sonrası parlaklığı “çok sönük” olarak niteliyor; koyu sahne kontrastının yüksek görünmesinde düşük ışık çıkışının da payı var.',
         '163 ms input lag ölçümü nedeniyle Reddit ve RTINGS oyun amaçlı alımı kesin dille tavsiye etmiyor.'
       ]
     },
@@ -372,10 +384,14 @@ window.PROJECTOR_DATA = [
     name: 'Philips NeoPix 150',
     shortName: 'NeoPix 150',
     brand: 'Philips',
+    image: 'assets/hw-philips-neopix-150.jpg',
+    code: 'PH-NP150',
     role: 'Yatak Odası / Taşınabilir Giriş Seviyesi',
+    shortVerdict: '850 g · 250 lm · Smart TV Yok',
     priceMin: 7899,
     priceTypical: 9400,
     priceLabel: '~7.900 – 10.500 TL',
+    priceShort: '9.400 TL',
     priceNote: 'Diğer 4 modelin neredeyse yarı fiyatı',
     panel: '1-LCD + LED',
     lampLife: '30.000 saat',
@@ -386,7 +402,7 @@ window.PROJECTOR_DATA = [
     ratedLumens: 250,
     ratedLumensUnit: 'ANSI',
     realLumens: 185,
-    realLumensRange: '160–220 gerçek lümen (zifiri karanlık şart)',
+    realLumensRange: '160–220 gerçek lümen (zifiri karanlık)',
     contrast: '1000:1',
     contrastNumeric: 1000,
     opticalEngine: 'Kapalı kompakt gövde',
@@ -399,7 +415,7 @@ window.PROJECTOR_DATA = [
     keystone: 'Oto Keystone + 180° Yönlendirme',
     os: 'Smart TV Yok (Wi-Fi Ekran Yansıtma)',
     osType: 'none',
-    netflix: 'Yok · Kablosuzda DRM Siyah Ekran (HDMI gerekir)',
+    netflix: 'Yok · Kablosuzda DRM Siyah Ekran',
     hasAppFreedom: false,
     chipset: 'Temel ekran yansıtma çipi',
     ram: '—',
@@ -409,11 +425,11 @@ window.PROJECTOR_DATA = [
     fanDb: 29,
     fanLabel: 'Sessiz (~28–30 dB)',
     inputLagMs: 55,
-    inputLagLabel: 'Temel HDMI (Gündelik)',
+    inputLagLabel: '~55 ms (Temel HDMI)',
     gamingViable: true,
-    hdmi: '1× HDMI (ARC yok · USB-C→HDMI kablo kutuda)',
+    hdmi: '1× HDMI (ARC yok · USB-C→HDMI kutuda)',
     hasArc: false,
-    ports: '1× HDMI, 1× USB-A (5V/1A TV Stick güç), 3.5 mm AUX',
+    ports: '1× HDMI · 1× USB-A (5V/1A) · 3.5 mm AUX',
     wifi: 'Dual-Band Wi-Fi 5',
     bluetooth: 'Bluetooth Yok',
     hasBluetooth: false,
@@ -424,9 +440,8 @@ window.PROJECTOR_DATA = [
     dimensions: '126 × 208 × 144 mm',
     powerW: 65,
     trScore: '4.3 / 5',
-    accent: '#8E887E',
     verdictSummary:
-      'Diğer 4 cihazla aynı sınıfta değil; 850 gram ağırlığı ve 180° döner standıyla tam karanlık yatak odası için bütçe dostu bir ekran. Smart TV, Bluetooth ve oto-fokus olmaması, 250 lümen sınırı ve DRM engeli nedeniyle mutlaka harici TV Stick/laptop ile düşünülmeli.',
+      'Diğer 4 cihazla aynı sınıfta değil; 850 gram ağırlığı ve 180° döner standıyla tam karanlık yatak odası için bütçe dostu bir ekran. Smart TV, Bluetooth ve oto-fokus olmaması, 250 lümen sınırı ve DRM engeli nedeniyle harici TV Stick/laptop ile düşünülmeli.',
     pros: [
       'Diğer 4 modelin neredeyse yarı fiyatı (~7.900–10.500 TL) ve bilindik Philips marka güvencesi',
       'Sadece 850 gram ağırlık ve duvardan tavana dönen pratik 180° dahili stand',
@@ -436,22 +451,22 @@ window.PROJECTOR_DATA = [
     cons: [
       '250 lümen çok sönük; en ufak oda ışığında görüntü soluyor ve 80 inç üstü izlenmiyor',
       'Dahili Smart TV yok — Netflix, Disney+, Prime telif (DRM) yüzünden telefondan kablosuz yansımıyor (siyah ekran)',
-      'Bluetooth ses çıkışı yok ve 2×3W dahili hoparlör oldukça cılız (harici hoparlör sadece 3.5 mm kabloyla)',
-      'Manuel fokus (elle ayar) ve 1000:1 kontrast yüzünden karanlık sahnelerde gölge detayı kayboluyor',
+      'Bluetooth ses çıkışı yok ve 2×3W dahili hoparlör oldukça cılız (sadece 3.5 mm kablolu çıkış)',
+      'Manuel fokus (elle ayar) ve 1000:1 kontrast yüzünden karanlık sahnelerde gölge detayı eziliyor',
       'Dahili batarya yok; priz veya güçlü harici adaptör olmadan çalışmaz'
     ],
     reviewsTR: {
       source: 'Hepsiburada · Trendyol · MediaMarkt',
       highlights: [
         '180° standla yatak odası tavanına yansıtma kolaylığı ve telefon yansıtma stabilitesi olumlu bulunuyor.',
-        'Kullanıcılar dahili uygulamasızlığını çözmek için yanına Mi TV Stick / Fire Stick taktıklarını, dahili hoparlörün mutlaka harici ses istediğini yazıyor.'
+        'Kullanıcılar dahili uygulamasızlığını çözmek için Mi TV Stick / Fire Stick taktıklarını, dahili hoparlörün harici ses istediğini yazıyor.'
       ]
     },
     reviewsGlobal: {
       source: 'Reddit r/projectors · Amazon · YouTube',
       highlights: [
         '300 lümen altı cihazların yalnızca zifiri karanlıkta ve 70–80 inç altında mantıklı olduğu vurgulanıyor.',
-        'Manuel odakta kenar netliğini merkezle eşitlemenin zor olabildiği ve koyu film sahnelerinde detay ezilmesi (black crush) yaşandığı belirtiliyor.'
+        'Manuel odakta kenar netliğini merkezle eşitlemenin zor olabildiği ve koyu sahnelerde detay kaybı yaşandığı belirtiliyor.'
       ]
     },
     buyingTip:
@@ -460,25 +475,25 @@ window.PROJECTOR_DATA = [
 ];
 
 window.MATRIX_ROWS = [
-  { key: 'priceLabel', label: 'TR Piyasa Fiyatı (Aralık 2026)', numeric: 'priceTypical', best: 'low', mono: true },
-  { key: 'ratedLumens', label: 'Kağıt Üstü Parlaklık', format: (p) => `${p.ratedLumens} ${p.ratedLumensUnit}`, numeric: 'ratedLumens', best: 'high', mono: true },
-  { key: 'realLumensRange', label: 'Gerçek Kalibreli Işık (Test)', numeric: 'realLumens', best: 'high', mono: true },
-  { key: 'contrast', label: 'Fabrika Kontrast Oranı', numeric: 'contrastNumeric', best: 'high', mono: true },
-  { key: 'hdr', label: 'HDR / Hareket İşleme', mono: false },
-  { key: 'opticalEngine', label: 'Optik Motor (Toz Koruması)', bool: 'isSealed', mono: false },
-  { key: 'throwRatio', label: 'Atım Oranı (Throw Ratio)', format: (p) => `${p.throwRatio.toFixed(2)}:1`, mono: true },
-  { key: 'screenRecommended', label: 'Önerilen Ekran Boyutu', mono: true },
-  { key: 'focus', label: 'Odaklama (Fokus)', mono: false },
-  { key: 'keystone', label: 'Açı Düzeltme (Keystone)', mono: false },
-  { key: 'os', label: 'İşletim Sistemi', mono: false },
-  { key: 'netflix', label: 'Netflix 1080p Lisans / DRM', mono: false },
-  { key: 'chipset', label: 'İşlemci · RAM · Depolama', format: (p) => `${p.chipset} · ${p.ram} / ${p.rom}`, mono: true },
-  { key: 'speakers', label: 'Dahili Hoparlör', numeric: 'speakerWatts', best: 'high', mono: false },
-  { key: 'fanLabel', label: 'Fan Gürültüsü', numeric: 'fanDb', best: 'low', mono: true },
-  { key: 'inputLagLabel', label: 'Oyun Gecikmesi (Input Lag)', numeric: 'inputLagMs', best: 'low', mono: true },
-  { key: 'hdmi', label: 'HDMI & ARC / eARC', bool: 'hasArc', mono: false },
-  { key: 'wifi', label: 'Wi-Fi', mono: true },
-  { key: 'bluetooth', label: 'Bluetooth', bool: 'hasBluetooth', mono: false },
-  { key: 'stand', label: 'Stand / Gimbal / Montaj', bool: 'hasGimbal', mono: false },
-  { key: 'weightKg', label: 'Ağırlık · Güç Tüketimi', format: (p) => `${p.weightKg} kg · ~${p.powerW}W`, numeric: 'weightKg', best: 'low', mono: true }
+  { key: 'priceLabel', label: 'TR Piyasa Fiyatı (Aralık 2026)', numeric: 'priceTypical', best: 'low', mono: true, critical: true },
+  { key: 'ratedLumens', label: 'Kağıt Üstü Parlaklık', format: (p) => `${p.ratedLumens} ${p.ratedLumensUnit}`, numeric: 'ratedLumens', best: 'high', mono: true, critical: false },
+  { key: 'realLumensRange', label: 'Gerçek Kalibreli Işık (Test)', numeric: 'realLumens', best: 'high', mono: true, critical: true },
+  { key: 'contrast', label: 'Fabrika Kontrast Oranı', numeric: 'contrastNumeric', best: 'high', mono: true, critical: true },
+  { key: 'hdr', label: 'HDR / Hareket İşleme', mono: false, critical: false },
+  { key: 'opticalEngine', label: 'Optik Motor (Toz Koruması)', bool: 'isSealed', mono: false, critical: true },
+  { key: 'throwRatio', label: 'Atım Oranı (Throw Ratio)', format: (p) => `${p.throwRatio.toFixed(2)}:1`, mono: true, critical: false },
+  { key: 'screenRecommended', label: 'Önerilen Ekran Boyutu', mono: true, critical: false },
+  { key: 'focus', label: 'Odaklama (Fokus)', mono: false, critical: false },
+  { key: 'keystone', label: 'Açı Düzeltme (Keystone)', mono: false, critical: false },
+  { key: 'os', label: 'İşletim Sistemi', mono: false, critical: true },
+  { key: 'netflix', label: 'Netflix 1080p Lisans / DRM', mono: false, critical: true },
+  { key: 'chipset', label: 'İşlemci · RAM · Depolama', format: (p) => `${p.chipset} · ${p.ram} / ${p.rom}`, mono: true, critical: false },
+  { key: 'speakers', label: 'Dahili Hoparlör', numeric: 'speakerWatts', best: 'high', mono: false, critical: false },
+  { key: 'fanLabel', label: 'Fan Gürültüsü', numeric: 'fanDb', best: 'low', mono: true, critical: true },
+  { key: 'inputLagLabel', label: 'Oyun Gecikmesi (Input Lag)', numeric: 'inputLagMs', best: 'low', mono: true, critical: true },
+  { key: 'hdmi', label: 'HDMI & ARC / eARC', bool: 'hasArc', mono: false, critical: true },
+  { key: 'wifi', label: 'Wi-Fi', mono: true, critical: false },
+  { key: 'bluetooth', label: 'Bluetooth', bool: 'hasBluetooth', mono: false, critical: true },
+  { key: 'stand', label: 'Stand / Gimbal / Montaj', bool: 'hasGimbal', mono: false, critical: true },
+  { key: 'weightKg', label: 'Ağırlık · Güç Tüketimi', format: (p) => `${p.weightKg} kg · ~${p.powerW}W`, numeric: 'weightKg', best: 'low', mono: true, critical: false }
 ];
