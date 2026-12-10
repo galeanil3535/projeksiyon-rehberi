@@ -805,6 +805,42 @@ input[type="range"]::-webkit-slider-thumb:hover {
   border-bottom: 1px solid var(--line-light-strong);
 }
 
+.tier-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.tier-switch {
+  display: inline-flex;
+  border: 1px solid var(--line-light-strong);
+  background: var(--plaster-paper);
+}
+
+.tier-switch button {
+  padding: 9px 15px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tier-switch button:last-child {
+  border-right: 0;
+}
+
+.tier-switch button.is-active {
+  background: var(--ink);
+  color: var(--plaster-paper);
+}
+
 .specimen-tabs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -815,16 +851,17 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .specimen-tab {
   position: relative;
-  padding: 16px 18px;
+  padding: 14px 16px;
   background: transparent;
   border: 0;
   border-right: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
   text-align: left;
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
-.specimen-tab:last-child {
+.specimen-tab:nth-child(5n) {
   border-right: 0;
 }
 
@@ -872,13 +909,13 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .monograph-photo-col {
   position: relative;
-  background: #ECEAE4;
+  background: #FFFFFF;
   border-right: 1px solid var(--line-light);
-  padding: 36px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 460px;
+  min-height: 440px;
   overflow: hidden;
 }
 
@@ -887,14 +924,14 @@ input[type="range"]::-webkit-slider-thumb:hover {
   display: grid;
   place-items: center;
   perspective: 900px;
+  padding: 12px 0;
 }
 
 .hardware-photo {
   width: 100%;
-  max-width: 520px;
-  aspect-ratio: 4 / 3;
+  max-width: 440px;
+  max-height: 310px;
   object-fit: contain;
-  mix-blend-mode: darken;
   transition: transform 0.65s var(--ease-expo), opacity 0.35s ease;
 }
 
@@ -1062,9 +1099,43 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 /* Monograph Lower: Editorial 4-Column Dossier (Pros / Cons / TR / Global) */
+.deep-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line-light-strong);
+  background: var(--plaster);
+}
+
+.deep-review-cell {
+  padding: 24px 28px;
+  border-right: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.deep-review-cell:nth-child(2n) {
+  border-right: 0;
+}
+
+.deep-review-cell h5 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.deep-review-cell p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
 .monograph-lower {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 }
 
 .dossier-pane {
@@ -1787,6 +1858,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
   .braun-deck,
   .monograph-lower,
+  .deep-review-grid,
   .truth-ledger,
   .telemetry-ledger {
     grid-template-columns: 1fr;

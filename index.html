@@ -44,9 +44,8 @@
         <div class="hero-copy">
           <h1 class="hero-headline">Işık yalan söylemez<span class="accent-period">.</span></h1>
           <p class="hero-thesis">
-            Beş Full HD 1-LCD projeksiyon makinesini katalog rakamlarından soyduk:
-            gerçek kalibreli lümen testi, piksel düzeyinde yan yana perde karşılaştırması,
-            oynanabilir input lag refleks ölçümü ve Türkiye + dünya kullanıcı arşivi.
+            Senin listendeki 5 modelin yanına <strong>5 güçlü alternatifi (DLP, 3LCD ve kapalı optik 1-LCD)</strong> ekledik:
+            resmi ürün fotoğrafları, piksel düzeyinde perde testi, oynanabilir input lag ölçümü ve uzun dönem kullanıcı arşivi.
           </p>
           <div class="hero-cta-row">
             <a class="btn-solid" href="#perde-testi">
@@ -61,8 +60,8 @@
           <div class="hero-lens-frame">
             <img src="assets/hero-optical-lens.jpg" alt="Çok katmanlı cam projeksiyon optik lens düzeneği stüdyo çekimi" />
             <div class="hero-lens-overlay">
-              <span>5 MODEL · 1-LCD LED</span>
-              <span>185 — 560 GERÇEK LM</span>
+              <span>10 MODEL · 1-LCD / DLP / 3LCD</span>
+              <span>185 — 2900 GERÇEK LM</span>
               <span>ARALIK 2026</span>
             </div>
           </div>
@@ -92,9 +91,9 @@
         <div class="preset-strip reveal">
           <div class="preset-group" id="pairPresets" role="group" aria-label="Hızlı ikili kıyaslar">
             <button type="button" class="preset-btn is-active" data-pair="wanbo-x5s,philips-neopix-150">X5S vs NeoPix 150</button>
-            <button type="button" class="preset-btn" data-pair="vali-1-pro,wanbo-x5s">Vali 1 Pro vs X5S</button>
-            <button type="button" class="preset-btn" data-pair="vali-1-pro,viewsonic-lx60hd">Vali 1 Pro vs ViewSonic</button>
-            <button type="button" class="preset-btn" data-pair="xiaomi-l1-pro,vali-1-pro">Xiaomi L1 Pro vs Vali 1 Pro</button>
+            <button type="button" class="preset-btn" data-pair="vali-1-pro,wanbo-mozart-1-pro">Vali 1 Pro vs Mozart 1 Pro</button>
+            <button type="button" class="preset-btn" data-pair="benq-th575,vali-1-pro">BenQ 3800 lm vs Vali 1 Pro</button>
+            <button type="button" class="preset-btn" data-pair="xgimi-mogo-3-pro,xiaomi-l1-pro">XGIMI DLP vs Xiaomi L1 Pro</button>
           </div>
 
           <div class="mode-toggle-group" role="group" aria-label="Parlaklık ölçüm modu">
@@ -177,10 +176,19 @@
     <section id="monografi" class="plaster-section" data-theme="light">
       <div class="wrap">
         <div class="band-header reveal">
-          <h2 class="band-h2">Beş cihaz, beş dosya: donanım, laboratuvar ve gerçek şikayetler.</h2>
+          <h2 class="band-h2">10 cihaz, 10 derin dosya: gerçek fotoğraf ve uzun kullanım arşivi.</h2>
           <p class="band-lead">
-            Her modelin gerçek form faktörü, kalibreli vs katalog lümen farkı, Hepsiburada / Trendyol / DonanımHaber / Şikayetvar kayıtları ve RTINGS + Reddit test notları tek monografide.
+            Senin listendeki 5 cihaza ek olarak Mozart 1 Pro, X5 Pro, XGIMI MoGo 3 Pro, Epson CO-FH02 ve BenQ TH575. Her modelin gerçek resmi fotoğrafı, 3–12 ay uzun kullanım deneyimleri, yazılım/Bluetooth sorunları ve Türkiye servis kayıtları.
           </p>
+        </div>
+
+        <div class="tier-filter-bar reveal">
+          <div class="tier-switch" id="monoFilter" role="group" aria-label="Model grubu filtresi">
+            <button type="button" class="is-active" data-group="all">Tüm 10 Model</button>
+            <button type="button" data-group="original">Senin 5 Listen</button>
+            <button type="button" data-group="alternative">5 Güçlü Alternatif &amp; Üst Lig</button>
+          </div>
+          <span class="mono" style="font-size:0.76rem; color:var(--ink-3);">RESMİ ÜRETİCİ FOTOĞRAFLARI · HB / TRENDYOL / DH / REDDIT / RTINGS</span>
         </div>
 
         <div class="specimen-tabs reveal" id="specimenTabs" role="tablist" aria-label="Cihaz monografisi seçin"></div>
@@ -275,17 +283,22 @@
     <section id="teknik-defter" class="plaster-section" data-theme="light">
       <div class="wrap">
         <div class="band-header reveal">
-          <h2 class="band-h2">21 kalemde eksiksiz teknik defter.</h2>
+          <h2 class="band-h2">19 kalemde eksiksiz teknik defter.</h2>
           <p class="band-lead">
-            Kafandaki iki modeli seçip birebir odakla veya kritik farkları öne çıkar. Yeşil o satırın doğrulanmış liderini, kırmızı satın almadan önce bilmen gereken zayıf halkayı gösterir.
+            İstersen yalnızca kendi 5 listeni, istersen alternatif DLP/3LCD modelleri yan yana gör; ya da iki aday seçip birebir kıyasla.
           </p>
         </div>
 
         <div class="matrix-controls reveal">
           <div class="matrix-pair">
+            <div class="tier-switch" id="matGroupSwitch" role="group" aria-label="Matris grubu">
+              <button type="button" class="is-active" data-mat-group="original">Senin 5 Listen</button>
+              <button type="button" data-mat-group="alternative">5 Alternatif</button>
+              <button type="button" data-mat-group="all">Tümü (10)</button>
+            </div>
             <label for="matA" class="sr-only">Birinci model</label>
             <select id="matA" class="plaster-select">
-              <option value="all">Tüm 5 Modeli Göster</option>
+              <option value="all">İkili VS Seç...</option>
             </select>
             <span class="mono" id="matVs" style="display:none; color:var(--red); font-weight:700;">VS</span>
             <label for="matB" class="sr-only">İkinci model</label>
@@ -345,9 +358,10 @@
             <div class="cfg-q" data-cfg="budget">
               <span class="cfg-label">Bütçe Tavanı</span>
               <div class="cfg-opts">
-                <button type="button" class="cfg-btn" data-val="10k">≤ 10.000 TL</button>
-                <button type="button" class="cfg-btn" data-val="17k">≤ 17.500 TL</button>
-                <button type="button" class="cfg-btn is-selected" data-val="20k">~20.000 TL OK</button>
+                <button type="button" class="cfg-btn" data-val="10k">≤ 10K TL</button>
+                <button type="button" class="cfg-btn" data-val="17k">≤ 17.5K TL</button>
+                <button type="button" class="cfg-btn is-selected" data-val="22k">≤ 22K TL</button>
+                <button type="button" class="cfg-btn" data-val="40k">30–40K Üst Lig</button>
               </div>
             </div>
 
@@ -405,7 +419,7 @@
         <span>Optik Tezgâh</span>
       </div>
       <p class="footer-sources">
-        Tüm optik ve akustik değerler üretici teknik dökümanları, RTINGS laboratuvar ölçümleri, Notebookcheck, Reddit <code>r/budgetprojectors</code>, Hepsiburada, Trendyol, DonanımHaber ve Şikayetvar kayıtlarından derlenmiştir. Türkiye fiyatları Aralık 2026 ortalama piyasa aralığını yansıtır. Ürün görselleri her modelin fiziksel form faktörünü temsil eden stüdyo konsept çekimleridir.
+        Tüm optik ve akustik değerler üretici teknik dökümanları, RTINGS laboratuvar ölçümleri, Notebookcheck, Reddit <code>r/budgetprojectors</code> &amp; <code>r/projectors</code>, Hepsiburada, Trendyol, DonanımHaber ve Şikayetvar kayıtlarından derlenmiştir. Tüm ürün fotoğrafları üretici ve resmi katalog görselleridir. Türkiye fiyatları Aralık 2026 ortalama piyasa aralığını yansıtır.
       </p>
     </div>
   </footer>

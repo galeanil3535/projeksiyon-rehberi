@@ -12,17 +12,19 @@
     inches: 100,         // 60..130 inches
     calibrated: true,    // true = film mode, false = bright catalog mode
     monographId: 'vali-1-pro',
+    monoGroup: 'all',
     gimbalTilted: false,
     lagId: 'viewsonic-lx60hd',
     noiseId: 'wanbo-x5s',
     audioOn: false,
+    matGroup: 'original',
     matA: 'all',
     matB: 'wanbo-x5s',
     matCritical: false,
     cfg: {
       dist: 2.8,
       room: 'dark',
-      budget: '20k',
+      budget: '22k',
       ceiling: 'yes',
       os: 'full',
       gaming: 'no',
@@ -68,7 +70,8 @@
   const heroLedger = document.getElementById('heroLedger');
 
   function renderHeroLedger() {
-    heroLedger.innerHTML = MODELS.map((m) => `
+    const originals = MODELS.filter((m) => m.group === 'original');
+    heroLedger.innerHTML = originals.map((m) => `
       <button type="button" class="ledger-item" data-ledger-id="${m.id}">
         <div class="ledger-top">
           <span class="ledger-code">${m.code}</span>
@@ -370,10 +373,15 @@
   const monographSpread = document.getElementById('monographSpread');
 
   function renderSpecimenTabs() {
-    specimenTabs.innerHTML = MODELS.map((m) => `
+    const list = state.monoGroup === 'all' ? MODELS : MODELS.filter((m) => m.group === state.monoGroup);
+    if (!list.some((m) => m.id === state.monographId)) {
+      state.monographId = list[0].id;
+    }
+
+    specimenTabs.innerHTML = list.map((m) => `
       <button type="button" class="specimen-tab ${m.id === state.monographId ? 'is-active' : ''}" role="tab" aria-selected="${m.id === state.monographId}" data-mono-id="${m.id}">
         <span class="specimen-tab-name">${m.shortName}</span>
-        <span class="specimen-tab-meta">${m.priceShort} · ~${m.realLumens} lm</span>
+        <span class="specimen-tab-meta">${m.priceShort} · ${m.tech} · ~${m.realLumens} lm</span>
       </button>
     `).join('');
 
@@ -386,6 +394,15 @@
     });
   }
 
+  document.querySelectorAll('#monoFilter button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.monoGroup = btn.dataset.group;
+      document.querySelectorAll('#monoFilter button').forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderSpecimenTabs();
+      renderMonograph();
+    });
+  });
+
   function renderMonograph() {
     const m = byId(state.monographId);
     specimenTabs.querySelectorAll('.specimen-tab').forEach((b) => {
@@ -394,24 +411,25 @@
       b.setAttribute('aria-selected', String(act));
     });
 
-    const ratedPct = Math.min(100, (m.ratedLumens / 1150) * 100);
-    const realPct = Math.min(100, (m.realLumens / 1150) * 100);
+    const maxScale = m.realLumens > 1200 ? 3900 : 1250;
+    const ratedPct = Math.min(100, (m.ratedLumens / maxScale) * 100);
+    const realPct = Math.min(100, (m.realLumens / maxScale) * 100);
 
     monographSpread.innerHTML = `
       <div class="monograph-upper">
         <div class="monograph-photo-col">
           <div class="hardware-stage">
-            <img src="${m.image}" alt="${m.name} stüdyo donanım görünümü" class="hardware-photo ${state.gimbalTilted ? 'is-tilted' : ''}" id="hwPhoto" />
+            <img src="${m.image}" alt="${m.name} resmi ürün fotoğrafı" class="hardware-photo ${state.gimbalTilted ? 'is-tilted' : ''}" id="hwPhoto" />
           </div>
           <div class="photo-telemetry">
             <div class="photo-chips">
-              <span>${m.code}</span>
+              <span>${m.tierLabel}</span>
               <span>${m.weightKg} kg</span>
               <span>${m.dimensions}</span>
               <span>${m.powerW}W</span>
             </div>
             <button type="button" class="gimbal-btn ${state.gimbalTilted ? 'is-on' : ''}" id="gimbalTestBtn" ${m.hasGimbal ? '' : 'disabled'}>
-              ${m.hasGimbal ? (state.gimbalTilted ? 'Duvardan Tavana (Aktif)' : `Gimbal ${m.gimbalMaxDeg}° Test Et`) : 'Gimbal Yok (Sabit Gövde)'}
+              ${m.hasGimbal ? (state.gimbalTilted ? 'Tavan Açısı Aktif' : `Gimbal ${m.gimbalMaxDeg}° Test Et`) : 'Gimbal Yok (Sabit)'}
             </button>
           </div>
         </div>
@@ -427,7 +445,7 @@
 
           <div class="lumen-gauge">
             <div class="lumen-gauge-head">
-              <span>Gerçek Kalibreli vs Katalog Işığı</span>
+              <span>Gerçek Kalibreli vs Katalog Işığı (${m.tech})</span>
               <span class="mono">~${m.realLumens} lm / ${m.ratedLumens} ${m.ratedLumensUnit}</span>
             </div>
             <div class="gauge-track">
@@ -457,7 +475,7 @@
 
           <div class="monograph-actions">
             <button type="button" class="btn-solid" id="loadSplitBtn">Bu Cihazı Perde Testine Yükle</button>
-            <a class="btn-hairline" href="#teknik-defter">21 Kalemlik Teknik Defter</a>
+            <a class="btn-hairline" href="#teknik-defter">Teknik Defterde Gör</a>
           </div>
         </div>
       </div>
@@ -475,19 +493,24 @@
             ${m.cons.map((c) => `<li>${c}</li>`).join('')}
           </ul>
         </div>
-        <div class="dossier-pane">
-          <h4>Yurtiçi Kullanıcı Kayıtları</h4>
-          <span class="pane-source">${m.reviewsTR.source}</span>
-          <ul class="editorial-ul log">
-            ${m.reviewsTR.highlights.map((h) => `<li>${h}</li>`).join('')}
-          </ul>
+      </div>
+
+      <div class="deep-review-grid">
+        <div class="deep-review-cell">
+          <h5>1. Günlük Görüntü &amp; Kullanım (HB · Trendyol · Reddit)</h5>
+          <p>${m.reviewDeep.dailyUse}</p>
         </div>
-        <div class="dossier-pane">
-          <h4>Yurtdışı Lab &amp; Topluluk</h4>
-          <span class="pane-source">${m.reviewsGlobal.source}</span>
-          <ul class="editorial-ul log">
-            ${m.reviewsGlobal.highlights.map((h) => `<li>${h}</li>`).join('')}
-          </ul>
+        <div class="deep-review-cell">
+          <h5>2. 3–12 Ay Uzun Kullanım (Toz · Isı · Ömür)</h5>
+          <p>${m.reviewDeep.longTerm}</p>
+        </div>
+        <div class="deep-review-cell">
+          <h5>3. Yazılım, Kumanda &amp; Bluetooth Gecikmesi</h5>
+          <p>${m.reviewDeep.softwareAudio}</p>
+        </div>
+        <div class="deep-review-cell">
+          <h5>4. Türkiye Garanti, Satıcı &amp; Şikayetvar</h5>
+          <p>${m.reviewDeep.serviceTR}</p>
         </div>
       </div>
 
@@ -537,17 +560,16 @@
 
   function renderLagButtons() {
     const picks = [
+      byId('benq-th575'),
+      byId('xgimi-mogo-3-pro'),
       byId('vali-1-pro'),
-      byId('xiaomi-l1-pro'),
-      byId('wanbo-x5s'),
       byId('viewsonic-lx60hd')
     ];
     const shortTag = {
+      'benq-th575': 'BenQ',
+      'xgimi-mogo-3-pro': 'XGIMI',
       'vali-1-pro': 'Vali',
-      'xiaomi-l1-pro': 'L1 Pro',
-      'wanbo-x5s': 'X5S',
-      'viewsonic-lx60hd': 'LX60HD',
-      'philips-neopix-150': 'NeoPix'
+      'viewsonic-lx60hd': 'LX60HD'
     };
     lagModelBtns.innerHTML = picks.map((m) => `
       <button type="button" class="inst-btn ${m.inputLagMs > 100 ? 'is-danger' : ''} ${m.id === state.lagId ? 'is-active' : ''}" data-lag-id="${m.id}">
@@ -726,15 +748,21 @@
   let specPhase = 0;
 
   function renderNoiseButtons() {
-    const sorted = [...MODELS].sort((a, b) => a.fanDb - b.fanDb);
+    const picks = [
+      byId('wanbo-x5s'),
+      byId('vali-1-pro'),
+      byId('xiaomi-l1-pro'),
+      byId('benq-th575'),
+      byId('viewsonic-lx60hd')
+    ];
     const shortTag = {
+      'wanbo-x5s': 'X5S',
       'vali-1-pro': 'Vali',
       'xiaomi-l1-pro': 'L1 Pro',
-      'wanbo-x5s': 'X5S',
-      'viewsonic-lx60hd': 'LX60HD',
-      'philips-neopix-150': 'NeoPix'
+      'benq-th575': 'BenQ',
+      'viewsonic-lx60hd': 'LX60HD'
     };
-    noiseModelBtns.innerHTML = sorted.map((m) => `
+    noiseModelBtns.innerHTML = picks.map((m) => `
       <button type="button" class="inst-btn ${m.fanDb >= 38 ? 'is-danger' : ''} ${m.id === state.noiseId ? 'is-active' : ''}" data-noise-id="${m.id}">
         ${shortTag[m.id]} · ${m.fanDb}dB
       </button>
@@ -894,6 +922,18 @@
       renderMatrix();
     });
 
+    document.querySelectorAll('#matGroupSwitch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.matGroup = btn.dataset.matGroup;
+        state.matA = 'all';
+        matA.value = 'all';
+        matVs.style.display = 'none';
+        matB.style.display = 'none';
+        document.querySelectorAll('#matGroupSwitch button').forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderMatrix();
+      });
+    });
+
     matCriticalBtn.addEventListener('click', () => {
       state.matCritical = !state.matCritical;
       matCriticalBtn.classList.toggle('is-on', state.matCritical);
@@ -904,23 +944,23 @@
 
   function renderMatrix() {
     const pair = state.matA !== 'all';
+    const visibleModels = pair
+      ? [byId(state.matA), byId(state.matB)]
+      : (state.matGroup === 'all' ? MODELS : MODELS.filter((m) => m.group === state.matGroup));
+
     archHead.innerHTML = `
       <tr>
         <th>Teknik Kalem</th>
-        ${MODELS.map((m) => {
-          const foc = pair && (m.id === state.matA || m.id === state.matB);
-          const cls = pair ? (foc ? 'col-focus' : 'col-dim') : '';
-          return `<th class="${cls}">${m.shortName}<br><span class="mono" style="font-size:0.74rem; color:var(--red); font-weight:600;">${m.priceLabel}</span></th>`;
-        }).join('')}
+        ${visibleModels.map((m) => `
+          <th class="${pair ? 'col-focus' : ''}">${m.shortName}<br><span class="mono" style="font-size:0.74rem; color:var(--red); font-weight:600;">${m.priceLabel}</span></th>
+        `).join('')}
       </tr>
     `;
-
-    const activeList = pair ? MODELS.filter((m) => m.id === state.matA || m.id === state.matB) : MODELS;
 
     archBody.innerHTML = MATRIX_ROWS.map((row) => {
       let best = null, worst = null;
       if (row.numeric) {
-        const vals = activeList.map((m) => m[row.numeric]);
+        const vals = visibleModels.map((m) => m[row.numeric]);
         best = row.best === 'high' ? Math.max(...vals) : Math.min(...vals);
         worst = row.best === 'high' ? Math.min(...vals) : Math.max(...vals);
       }
@@ -929,25 +969,19 @@
       return `
         <tr ${rowStyle}>
           <td>${row.label}</td>
-          ${MODELS.map((m) => {
+          ${visibleModels.map((m) => {
             const val = row.format ? row.format(m) : m[row.key];
-            const foc = pair && (m.id === state.matA || m.id === state.matB);
-            const colCls = pair ? (foc ? 'col-focus' : 'col-dim') : '';
             let tone = '';
-
-            if (!pair || foc) {
-              if (row.numeric) {
-                if (m[row.numeric] === best && best !== worst) tone = 'win';
-                else if (m[row.numeric] === worst && (row.numeric === 'inputLagMs' || row.numeric === 'fanDb' || row.numeric === 'realLumens')) {
-                  tone = 'risk';
-                }
-              } else if (row.bool) {
-                if (m[row.bool] && (row.bool === 'hasGimbal' || row.bool === 'isSealed' || state.matCritical)) tone = 'win';
-                if (!m[row.bool] && (row.bool === 'hasBluetooth' || row.bool === 'hasArc')) tone = 'risk';
+            if (row.numeric) {
+              if (m[row.numeric] === best && best !== worst) tone = 'win';
+              else if (m[row.numeric] === worst && (row.numeric === 'inputLagMs' || row.numeric === 'fanDb' || row.numeric === 'realLumens')) {
+                tone = 'risk';
               }
+            } else if (row.bool) {
+              if (m[row.bool] && (row.bool === 'hasGimbal' || row.bool === 'isSealed' || state.matCritical)) tone = 'win';
+              if (!m[row.bool] && (row.bool === 'hasBluetooth' || row.bool === 'hasArc')) tone = 'risk';
             }
-
-            return `<td class="${colCls} ${row.mono ? 'mono' : ''} ${tone}">${val}</td>`;
+            return `<td class="${pair ? 'col-focus' : ''} ${row.mono ? 'mono' : ''} ${tone}">${val}</td>`;
           }).join('')}
         </tr>
       `;
@@ -974,13 +1008,14 @@
     }
 
     if (c.room === 'bright') {
-      if (m.realLumens >= 500) { score += 26; reasons.push('listedeki en yüksek gerçek ışık çıkışıyla ortam ışığına en dirençli cihaz'); }
-      else if (m.realLumens >= 400) score += 10;
-      else if (m.realLumens <= 220) score -= 42;
-      else score -= 14;
+      if (m.realLumens >= 2000) { score += 34; reasons.push(`gerçek ${m.ratedLumens} ANSI ${m.tech} ışık gücüyle gündüz aydınlık odada bile TV gibi izleniyor`); }
+      else if (m.realLumens >= 500) { score += 16; reasons.push('1-LCD sınıfındaki en yüksek ışık çıkışıyla loş/aydınlık odaya en dirençli cihaz'); }
+      else if (m.realLumens <= 220) score -= 45;
+      else score -= 16;
     } else if (c.room === 'dim') {
-      if (m.realLumens >= 500) { score += 20; reasons.push('yüksek parlaklığıyla loş akşam ışığını rahat tolere ediyor'); }
-      else if (m.realLumens >= 400) score += 14;
+      if (m.realLumens >= 2000) { score += 24; reasons.push('yüksek gerçek lümeniyle oda ışığından hiç etkilenmiyor'); }
+      else if (m.realLumens >= 500) { score += 18; reasons.push('yüksek parlaklığıyla loş akşam ışığını rahat tolere ediyor'); }
+      else if (m.realLumens >= 400) score += 12;
       else if (m.realLumens <= 220) score -= 35;
       else score -= 4;
     } else {
@@ -989,15 +1024,20 @@
     }
 
     if (c.budget === '10k') {
-      if (m.priceTypical <= 11000) { score += 40; reasons.push('10.000 TL bütçe tavanına giren tek model'); }
-      else score -= 36;
+      if (m.priceTypical <= 11000) { score += 45; reasons.push('10.000 TL bütçe tavanına giren tek model'); }
+      else score -= 42;
     } else if (c.budget === '17k') {
-      if (m.priceTypical <= 17500) score += 16;
+      if (m.priceTypical <= 17800) score += 18;
       else if (m.priceMin <= 15500) score += 4;
-      else score -= 18;
+      else score -= 32;
+    } else if (c.budget === '22k') {
+      if (m.priceTypical <= 22000 && m.priceTypical > 12000) score += 16;
+      else if (m.priceTypical > 25000) score -= 38;
+      else score -= 22;
     } else {
-      if (m.id === 'philips-neopix-150') score -= 24;
-      else score += 8;
+      // 30-40K Üst Lig
+      if (m.tech === 'DLP' || m.tech === '3LCD') { score += 26; reasons.push(`gerçek ${m.tech} mimarisiyle 1-LCD sınırlarını aşıyor`); }
+      else if (m.id === 'philips-neopix-150') score -= 34;
     }
 
     if (c.ceiling === 'yes') {
@@ -1006,21 +1046,22 @@
     }
 
     if (c.os === 'full') {
-      if (m.osType === 'googletv') { score += 20; reasons.push('resmi Google TV + Widevine L1 Netflix ve tam APK özgürlüğü sunuyor'); }
+      if (m.osType === 'googletv') { score += 18; reasons.push('resmi Google TV + Widevine L1 Netflix ve tam APK özgürlüğü sunuyor'); }
       else if (m.osType === 'vidaa') score -= 16;
-      else score -= 30;
+      else score -= 26;
     } else if (c.os === 'basic') {
       if (m.osType === 'googletv' || m.osType === 'vidaa') score += 12;
-      else score -= 24;
+      else score -= 20;
     } else {
-      if (m.id === 'wanbo-x5s') { score += 15; reasons.push('harici cihazın olduğu için VIDAA kısıtına takılmadan maksimum parlaklık veriyor'); }
+      if (m.id === 'wanbo-x5s' || m.id === 'benq-th575') { score += 14; reasons.push('harici cihazın olduğu için dahili sistem kısıtına takılmadan saf optik güç alıyorsun'); }
       if (m.id === 'philips-neopix-150') score += 8;
     }
 
     if (c.gaming === 'yes') {
-      if (!m.gamingViable) score -= 50;
-      else if (m.inputLagMs <= 45) { score += 14; reasons.push('Oyun/PC moduyla gündelik konsol kullanımında makul tepki veriyor'); }
-      else score += 6;
+      if (!m.gamingViable) score -= 55;
+      else if (m.inputLagMs <= 28) { score += 24; reasons.push(`${m.inputLagMs} ms çok düşük gecikmeyle PS5/Xbox/PC için akıcı oyun deneyimi veriyor`); }
+      else if (m.inputLagMs <= 46) { score += 12; reasons.push('Oyun/PC moduyla gündelik konsol kullanımında makul tepki veriyor'); }
+      else score += 4;
     }
 
     if (c.priority === 'sealed') {
@@ -1028,19 +1069,26 @@
       else score -= 14;
     } else if (c.priority === 'quiet') {
       if (m.fanDb <= 26 && m.realLumens >= 500) { score += 22; reasons.push('26 dB fısıltı sessizliğini 1100 ANSI parlaklıkla birleştiriyor'); }
-      else if (m.fanDb <= 29) score += 10;
+      else if (m.fanDb <= 30) score += 10;
       else if (m.fanDb >= 38) score -= 22;
     } else {
-      if (m.id === 'vali-1-pro') { score += 14; reasons.push('MEMC, 32 GB depolama, 12W ses ve eARC ile en komple paket'); }
-      if (m.id === 'wanbo-x5s') score += 10;
+      if (m.id === 'vali-1-pro' || m.id === 'wanbo-mozart-1-pro') { score += 12; }
+      if (m.id === 'wanbo-x5s' || m.id === 'wanbo-x5-pro') score += 8;
     }
 
-    let caveat = '';
-    if (m.id === 'vali-1-pro') caveat = 'Tam hermetik kapalı optik motor değil — kurumsal satıcıdan alıp ilk gün siyah/beyaz ekranda toz ve ölü piksel kontrolü yap.';
-    else if (m.id === 'wanbo-x5s') caveat = 'VIDAA OS’te Google Play / APK yok — Stremio veya yerli uygulamalar gerekirse harici bir TV Stick takman gerekir.';
-    else if (m.id === 'xiaomi-l1-pro') caveat = '400 ISO lümen yalnızca karanlık odada parlar; ~20K etiketinde indirim kovalamak F/P açısından mantıklı.';
-    else if (m.id === 'viewsonic-lx60hd') caveat = '163 ms input lag, ~40 dB yüksek fan sesi ve HDMI ARC yokluğu nedeniyle kesinlikle yalnızca film/dizi amaçlı.';
-    else caveat = '250 lümen zifiri karanlık ve maks. 80" ister; Netflix için harici TV Stick / HDMI kablo + kablolu hoparlör gerekir.';
+    const caveats = {
+      'vali-1-pro': 'Tam hermetik kapalı optik değil — kurumsal satıcıdan alıp ilk gün siyah/beyaz ekranda toz ve ölü piksel kontrolü yap.',
+      'wanbo-x5s': 'VIDAA OS’te Google Play/APK yok — Stremio veya yerli uygulamalar gerekirse harici TV Stick veya kardeşi Wanbo X5 Pro gerekir.',
+      'xiaomi-l1-pro': '400 ISO lümen yalnızca karanlık odada parlar; ~20K etiketinde indirim kovalamak F/P açısından mantıklı.',
+      'viewsonic-lx60hd': '163 ms input lag, ~40 dB yüksek fan sesi ve HDMI ARC yokluğu nedeniyle kesinlikle yalnızca karanlık oda film/dizi amaçlı.',
+      'philips-neopix-150': '250 lümen zifiri karanlık ve maks. 80" ister; Netflix için harici TV Stick / HDMI kablo + kablolu hoparlör şart.',
+      'wanbo-mozart-1-pro': '3.3 kg ağır kasa ve dahili gimbal yok; ayrıca alırken yeni 2025 (1200 ANSI/Google TV) revizyonunu teyit et.',
+      'wanbo-x5-pro': 'Dahili gimbal yok ve optik motor Mozart 1 Pro kadar hermetik kapalı değil; Bluetooth seste kablolu/ARC tercih edilmeli.',
+      'xgimi-mogo-3-pro': '30–36K TL fiyatında 450 ISO lümen karanlık/loş oda ister ve tam boy yerine Micro-HDMI portu kullanır.',
+      'epson-co-fh02': 'Geleneksel 270W UHE lamba kullanır, 5W mono hoparlörü zayıftır (harici ses şart) ve stok durumu kontrol edilmeli.',
+      'benq-th575': 'Dahili Smart TV yok (TV Stick gerekir), 1.49:1 atım oranı uzun mesafe ister ve 260W lambalı cihazdır.'
+    };
+    const caveat = caveats[m.id] || m.buyingTip;
 
     return {
       model: m,
@@ -1120,7 +1168,7 @@
       </div>
 
       <div class="rank-bars">
-        ${ranked.map((r, i) => `
+        ${ranked.slice(0, 6).map((r, i) => `
           <div class="rank-line ${i === 0 ? 'is-top' : ''}">
             <span>${i + 1}. ${r.model.shortName}</span>
             <div class="rank-track"><div class="rank-fill" style="width:${r.score}%;"></div></div>
